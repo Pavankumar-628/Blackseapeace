@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Region Explorer | Nashua Peace Building Initiative</title>
+  <link rel="stylesheet" href="css/npi-style.css">
+</head>
+<body>
+  <header class="npi-header">
+    <div class="header-top">
+      <a href="project.html" class="brand">
+        <span class="brand-badge">NPI</span>
+        <div>
+          <span class="brand-title">Nashua Peace Building Initiative</span>
+          <span class="brand-sub">Full-Stack Web Application | Student Developer: Pavan Kumar Borra</span>
+        </div>
+      </a>
+      <div class="header-external-links">
+        <a href="index.html" class="ext-btn ext-portfolio">← Back to Portfolio</a>
+        <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="ext-btn ext-class">← Back to Class Website</a>
+      </div>
+    </div>
+    <nav class="nav-tabs-wrap" aria-label="Project Pages">
+      <div class="nav-tabs">
+        <a href="project.html" class="nav-link">🏠 Home</a>
+        <a href="region.html" class="nav-link active">🌍 Region Explorer</a>
+        <a href="peacebuilding.html" class="nav-link">🕊️ Peacebuilding</a>
+        <a href="partnerships.html" class="nav-link">🤝 Partnerships</a>
+        <a href="organization.html" class="nav-link">🏛️ Organization</a>
+        <a href="ngo-registration.html" class="nav-link">📋 NGO Registration</a>
+        <a href="documents.html" class="nav-link">📄 Documents</a>
+        <a href="class-work.html" class="nav-link">💻 Peace Operations & JS</a>
+        
+        <a href="practice11.html" class="nav-link">🐘 Fleet &amp; Cipher (PHP)</a>
+        <a href="practice13.html" class="nav-link highlight-link">🗄️ Vote &amp; Weather (MySQL/PHP/API)</a>
+        <a href="get-involved.html" class="nav-link">🙋 Get Involved</a>
+        <a href="about.html" class="nav-link">ℹ️ About</a>
+        <a href="feedback.html" class="nav-link">💬 Feedback</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-hdr"><span class="kicker">Geographic &amp; Diplomatic Explorer</span><h2>Black Sea &amp; Nashua Regional Hubs</h2></div>
+    <div class="card" style="margin-bottom:18px;">
+      <div class="grid-2">
+        <div class="form-group" style="margin:0;"><label>Search Hubs</label><input type="text" id="regionSearchInput" class="input" placeholder="Search Nashua, Constanta, Odesa, Batumi..." oninput="renderRegions()"></div>
+        <div class="form-group" style="margin:0;"><label>Category</label>
+          <select id="regionCatFilter" onchange="renderRegions()"><option value="All">All Categories</option><option value="Academic Hub">Academic Hub</option><option value="Maritime Corridor">Maritime Corridor</option><option value="Environmental Forum">Environmental Forum</option></select>
+        </div>
+      </div>
+    </div>
+    <div id="regionCardsGrid" class="grid-2"></div>
+  </main>
+
+  <footer class="npi-footer">
+    <p><strong>Notice:</strong> This project is an academic full-stack web application for the Nashua–Black Sea Peace Building Initiative.</p>
+    <p style="margin:6px 0;">HTML5 · CSS3 · JavaScript (ES6+) · PHP 8 · MySQL (csmysql.campus.rivier.edu)</p>
+    <p style="color:#ffffff; margin-bottom:8px;">&copy; 2026 <strong>Pavan Kumar Borra</strong> — Nashua Peace Initiative | Nashua–Black Sea Peace Initiative. All Rights Reserved.</p>
+    <p>
+      <a href="index.html">← Back to Portfolio</a> &nbsp;|&nbsp;
+      <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html">Nashua–Black Sea Regional Initiative</a>
+    </p>
+  </footer>
+
+  <script src="js/npi-app.js"></script>
+  <script>
+    function renderRegions() {
+      const q = document.getElementById('regionSearchInput').value.toLowerCase();
+      const cat = document.getElementById('regionCatFilter').value;
+      const filtered = NPI_HUBS.filter(h => (cat === 'All' || h.cat === cat) && (h.city.toLowerCase().includes(q) || h.region.toLowerCase().includes(q) || h.desc.toLowerCase().includes(q)));
+      document.getElementById('regionCardsGrid').innerHTML = filtered.map(h => `
+        <div class="card"><span class="badge">${h.code} · ${h.cat}</span><h3 style="margin-top:8px;">${h.city}, ${h.region}</h3><p style="font-size:13.5px; color:var(--muted); margin-bottom:8px;">${h.desc}</p><p style="font-size:13px;"><strong>Coordinates:</strong> ${h.lat}, ${h.lon} | <strong>Lead:</strong> ${h.lead}</p></div>
+      `).join('');
+    }
+    renderRegions();
+    </script>
+</body>
+</html>

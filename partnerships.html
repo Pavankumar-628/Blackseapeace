@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partnerships &amp; Civic Activities | Nashua Peace Building Initiative</title>
+    <link rel="stylesheet" href="css/npi-style.css">
+    <style>
+        .partner-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+            .partner-filter-bar input,
+            .partner-filter-bar select {
+                max-width: 260px;
+            }
+
+        .partner-spotlight {
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 12px;
+            padding: 18px 20px;
+            border-left: 5px solid #0d9488;
+            margin-top: 14px;
+        }
+
+            .partner-spotlight h4 {
+                margin: 4px 0 6px;
+                color: #ffffff;
+                font-size: 18px;
+            }
+
+            .partner-spotlight p {
+                color: #cbd5e1;
+                font-size: 13.5px;
+                margin-bottom: 8px;
+            }
+
+        /* Interactive Games Styling */
+        .dice-stage {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 16px 0;
+        }
+
+        .die-face {
+            width: 66px;
+            height: 66px;
+            border-radius: 14px;
+            background: #0f172a;
+            color: #5eead4;
+            border: 2px solid #0d9488;
+            font-size: 28px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+        }
+
+        .lotto-inputs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+            .lotto-inputs input {
+                text-align: center;
+                font-weight: 800;
+                font-size: 16px;
+            }
+
+        .ball-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .lotto-ball {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #1e293b;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #475569;
+        }
+
+            .lotto-ball.hit {
+                background: #0d9488;
+                border-color: #5eead4;
+                color: #ffffff;
+                transform: scale(1.08);
+            }
+
+        .game-stat-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .game-stat-box {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+            .game-stat-box span {
+                display: block;
+                font-size: 11px;
+                color: #475569;
+            }
+
+            .game-stat-box strong {
+                font-size: 16px;
+                color: #0f172a;
+            }
+
+        .status-pill-active {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: 700;
+            font-size: 11.5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .status-pill-pending {
+            display: inline-block;
+            background: #fef9c3;
+            color: #854d0e;
+            font-weight: 700;
+            font-size: 11.5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body>
+    <header class="npi-header">
+        <div class="header-top">
+            <a href="project.html" class="brand">
+                <span class="brand-badge">NPI</span>
+                <div>
+                    <span class="brand-title">Nashua Peace Building Initiative</span>
+                    <span class="brand-sub">Transatlantic Civic Diplomacy &amp; Black Sea Regional Coordination</span>
+                </div>
+            </a>
+            <div class="header-external-links">
+                <a href="index.html" class="ext-btn ext-portfolio">← Back to Portfolio</a>
+                <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="ext-btn ext-class">← Back to Class Website</a>
+            </div>
+        </div>
+        <nav class="nav-tabs-wrap" aria-label="Project Pages">
+            <div class="nav-tabs">
+                <a href="project.html" class="nav-link">🏠 Home</a>
+                <a href="region.html" class="nav-link">🌍 Region</a>
+                <a href="peacebuilding.html" class="nav-link">🕊️ Peacebuilding</a>
+                <a href="partnerships.html" class="nav-link active">🤝 Partnerships</a>
+                <a href="organization.html" class="nav-link">🏛️ Organization</a>
+                <a href="ngo-registration.html" class="nav-link">📋 NGO Reg</a>
+                <a href="documents.html" class="nav-link highlight-link">🗺️ Black Sea Map</a>
+                <a href="class-work.html" class="nav-link highlight-link">💰 Grants &amp; Staff</a>
+                
+                <a href="practice11.html" class="nav-link highlight-link">⚓ Fleet &amp; Cipher</a>
+                <a href="practice13.html" class="nav-link highlight-link">🗳️ Vote &amp; Weather</a>
+                <a href="get-involved.html" class="nav-link">🙋 Get Involved</a>
+                <a href="about.html" class="nav-link">ℹ️ About</a>
+                <a href="feedback.html" class="nav-link">💬 Feedback</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- SECTION 1: ACADEMIC & CIVIC NETWORK (EXISTING TOP ANCHORS) -->
+        <div style="margin-bottom:24px;">
+            <span class="eyebrow">ACADEMIC &amp; CIVIC NETWORK</span>
+            <h1 style="margin:4px 0 16px;">Institutional &amp; University Partnerships</h1>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Rivier University CS Department</h3>
+                    <p style="font-size:13.5px; color:var(--muted); margin:10px 0 14px;">
+                        Host academic institution in Nashua, NH supporting full-stack civic software engineering under Nashua Peace Initiative.
+                    </p>
+                    <span class="badge">Academic Anchor</span>
+                </div>
+
+                <div class="card">
+                    <h3>Ovidius University of Constanta</h3>
+                    <p style="font-size:13.5px; color:var(--muted); margin:10px 0 14px;">
+                        Black Sea academic partner collaborating on maritime history, digital archives, and student exchange seminars.
+                    </p>
+                    <span class="badge">Black Sea Partner</span>
+                </div>
+
+                <div class="card">
+                    <h3>Batumi Shota Rustaveli State University</h3>
+                    <p style="font-size:13.5px; color:var(--muted); margin:10px 0 14px;">
+                        Eastern Black Sea research partner contributing environmental telemetry and regional peace studies.
+                    </p>
+                    <span class="badge">Research Consortium</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: GLOBAL PARTNER ORGANIZATION DICTIONARY (PartnerOrg) -->
+        <div class="card" style="margin-bottom:24px;">
+            <span class="eyebrow">GLOBAL PEACEBUILDING COALITION &bull; PARTNERORG DIRECTORY</span>
+            <h3 style="margin-top:6px;">🌐 International &amp; Regional Partner Organizations</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">
+                Search or filter our structured partner organization dictionary across North America, Europe, Latin America, and the Black Sea littoral. Click any organization row to inspect its mandate and joint deliverables.
+            </p>
+
+            <div class="partner-filter-bar">
+                <input type="text" id="partnerSearchInput" class="input" placeholder="Search by code, name, or focus..." oninput="filterPartnerDirectory()">
+                <select id="partnerRegionFilter" onchange="filterPartnerDirectory()">
+                    <option value="ALL">All Regions</option>
+                    <option value="North America">North America</option>
+                    <option value="Europe & Black Sea">Europe &amp; Black Sea</option>
+                    <option value="Global / Multilateral">Global / Multilateral</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetPartnerFilter()">Reset Filter</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Organization Name</th>
+                        <th>Headquarters / Hub</th>
+                        <th>Region</th>
+                        <th>Primary Peacebuilding Focus</th>
+                        <th>Inspect</th>
+                    </tr>
+                </thead>
+                <tbody id="partnerDirectoryBody"></tbody>
+            </table>
+
+            <div class="partner-spotlight" id="partnerSpotlightBox"></div>
+        </div>
+
+        <!-- SECTION 3: PARTNERSHIP RECORDS & MEMORANDUM LEDGER + ADD RECORD FORM -->
+        <div class="card" style="margin-bottom:24px;">
+            <span class="eyebrow">BILATERAL AGREEMENTS &amp; FIELD RECORDS</span>
+            <h3 style="margin-top:6px;">📋 Active Partnership Records &amp; Joint MoU Ledger</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">
+                Verified bilateral agreements, shared research datasets, and community exchange programs maintained by the Nashua Peace Building Initiative.
+            </p>
+
+            <!-- Add New Partnership Record Form -->
+            <form onsubmit="addPartnershipRecord(event)" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px; margin-bottom:16px;">
+                <strong style="display:block; font-size:13.5px; color:#0f172a; margin-bottom:10px;">➕ Log New Partnership Agreement / Activity Record</strong>
+                <div class="grid-3" style="gap:10px; margin-bottom:10px;">
+                    <input type="text" id="recOrgName" class="input" required placeholder="Partner Organization Name">
+                    <input type="text" id="recProgramTitle" class="input" required placeholder="Joint Program / MoU Title">
+                    <select id="recHubRegion">
+                        <option value="Nashua, NH ↔ Constanța">Nashua, NH ↔ Constanța</option>
+                        <option value="Nashua, NH ↔ Batumi">Nashua, NH ↔ Batumi</option>
+                        <option value="Nashua, NH ↔ Odesa">Nashua, NH ↔ Odesa</option>
+                        <option value="Transatlantic Civic Network">Transatlantic Civic Network</option>
+                    </select>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                    <select id="recStatus" style="max-width:210px;">
+                        <option value="Active MoU">Active MoU</option>
+                        <option value="Joint Workshop">Joint Workshop</option>
+                        <option value="Pending Ratification">Pending Ratification</option>
+                    </select>
+                    <button type="submit" class="btn btn-teal btn-sm">Save Partnership Record</button>
+                </div>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Agreement ID</th>
+                        <th>Partner Institution</th>
+                        <th>Joint Deliverable / Program</th>
+                        <th>Corridor / Hub</th>
+                        <th>Signed Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="partnershipRecordsBody"></tbody>
+            </table>
+        </div>
+
+        <!-- SECTION 4: COMMUNITY WORKSHOP & YOUTH EXCHANGE SIMULATION GAMES (DICE & LOTTO) -->
+        <div style="margin-bottom:10px;">
+            <span class="eyebrow">INTERACTIVE WORKSHOP ACTIVITIES &bull; CIVIC SIMULATION SUITE</span>
+            <h2 style="margin:4px 0 6px;">🎲 Civic Quorum Dice &amp; Youth Exchange Fellowship Lotto</h2>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">
+                Interactive JavaScript decision and random-allocation models used during student workshops and community peacebuilding sessions.
+            </p>
+        </div>
+
+        <div class="grid-2">
+            <!-- GAME 1: 3-DICE QUORUM & CONSENSUS SIMULATOR -->
+            <div class="card">
+                <span class="badge">Activity 01 &bull; 3-Dice Quorum Game</span>
+                <h3 style="margin-top:8px;">🎲 Multi-Hub Consensus Dice Simulator</h3>
+                <p style="font-size:13.5px; color:var(--muted);">
+                    Simulates simultaneous delegate votes across <strong>Nashua</strong>, <strong>Constanța</strong>, and <strong>Batumi</strong>. Rolling matching pairs or a triple quorum (sum &ge; 14 or matching faces) ratifies a joint workshop proposal.
+                </p>
+
+                <div class="dice-stage">
+                    <div class="die-face" id="die1">⚀</div>
+                    <div class="die-face" id="die2">⚂</div>
+                    <div class="die-face" id="die3">⚄</div>
+                </div>
+
+                <div id="diceResultBanner" style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; font-size:13.5px; font-weight:600; color:#0f172a; text-align:center; margin-bottom:12px;">
+                    Click "Roll 3 Committee Dice" to run a consensus round.
+                </div>
+
+                <div style="display:flex; gap:8px; justify-content:center;">
+                    <button type="button" class="btn btn-teal" onclick="rollThreeDice()">🎲 Roll 3 Committee Dice</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="resetDiceGame()">Reset</button>
+                </div>
+
+                <div class="game-stat-strip">
+                    <div class="game-stat-box">
+                        <span>Total Rolls</span>
+                        <strong id="diceStatRolls">0</strong>
+                    </div>
+                    <div class="game-stat-box">
+                        <span>Quorum Hits</span>
+                        <strong id="diceStatHits" style="color:#0f766e;">0</strong>
+                    </div>
+                    <div class="game-stat-box">
+                        <span>Last Sum</span>
+                        <strong id="diceStatSum">9</strong>
+                    </div>
+                </div>
+
+                <div id="diceHistoryLog" style="margin-top:12px; font-size:12px; color:var(--muted); max-height:95px; overflow-y:auto;"></div>
+            </div>
+
+            <!-- GAME 2: 3-GUESS LOTTO OUT OF 49 (NEED AT LEAST 2 MATCHES) -->
+            <div class="card">
+                <span class="badge">Activity 02 &bull; 3-Guess / 49 Exchange Draw</span>
+                <h3 style="margin-top:8px;">🎟️ Youth Exchange Fellowship Lotto (1–49)</h3>
+                <p style="font-size:13.5px; color:var(--muted);">
+                    Enter <strong>3 distinct delegate numbers (1–49)</strong> or click Quick Pick. Six winning numbers are drawn from 1 to 49—matching <strong>at least 2 numbers</strong> awards a Youth Exchange travel grant seat.
+                </p>
+
+                <div class="lotto-inputs">
+                    <input type="number" id="lottoGuess1" class="input" min="1" max="49" value="7" aria-label="Guess 1">
+                    <input type="number" id="lottoGuess2" class="input" min="1" max="49" value="21" aria-label="Guess 2">
+                    <input type="number" id="lottoGuess3" class="input" min="1" max="49" value="42" aria-label="Guess 3">
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:10px;">
+                    <button type="button" class="btn btn-gold" onclick="playLottoDraw()">🎟️ Draw 6 Winning Numbers</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="quickPickLotto()">⚡ Quick Pick</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="resetLottoGame()">Reset</button>
+                </div>
+
+                <div style="font-size:12px; font-weight:700; color:#475569;">Drawn Winning Numbers (out of 49):</div>
+                <div class="ball-row" id="lottoDrawnBalls">
+                    <div class="lotto-ball">?</div>
+                    <div class="lotto-ball">?</div>
+                    <div class="lotto-ball">?</div>
+                    <div class="lotto-ball">?</div>
+                    <div class="lotto-ball">?</div>
+                    <div class="lotto-ball">?</div>
+                </div>
+
+                <div id="lottoResultBanner" style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; font-size:13.5px; font-weight:600; color:#0f172a; text-align:center;">
+                    Match 2 or 3 numbers out of 49 to win a fellowship seat!
+                </div>
+
+                <div class="game-stat-strip">
+                    <div class="game-stat-box">
+                        <span>Draws Played</span>
+                        <strong id="lottoStatDraws">0</strong>
+                    </div>
+                    <div class="game-stat-box">
+                        <span>Fellowship Wins (2+)</span>
+                        <strong id="lottoStatWins" style="color:#0f766e;">0</strong>
+                    </div>
+                    <div class="game-stat-box">
+                        <span>Last Matches</span>
+                        <strong id="lottoStatMatches">0 / 3</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="npi-footer">
+        <p><strong>Notice:</strong> Supporting transatlantic civic dialogue, humanitarian logistics, and community peacebuilding across Nashua, NH and the Black Sea region.</p>
+        <p style="margin:6px 0;">Nashua Peace Building Initiative &bull; Institutional Partnerships &amp; Civic Activities Desk</p>
+        <p style="color:#ffffff; margin-bottom:8px;">&copy; 2026 <strong>Pavan Kumar Borra</strong> — Nashua Peace Building Initiative. All Rights Reserved.</p>
+        <p>
+            <a href="index.html">← Back to Portfolio</a> &nbsp;|&nbsp;
+            <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html">← Back to Class Website</a>
+        </p>
+    </footer>
+
+    <script src="js/npi-app.js"></script>
+    <script>
+            // @ts-nocheck
+            // =========================================================================
+            // 1. PARTNER ORGANIZATION DICTIONARY (PartnerOrg)
+            // =========================================================================
+            const PARTNER_ORG_DICT = {
+              NPI_NH: {
+                code: 'NPI_NH',
+                name: 'Nashua Peace Building Initiative',
+                hq: 'Nashua, New Hampshire, USA',
+                region: 'North America',
+                focus: 'Transatlantic Civic Diplomacy & Displaced Family Support',
+                mandate: 'Coordinates municipal peace roundtables, bilingual resource clinics, and academic civic technology exchanges connecting New Hampshire with Black Sea port communities.',
+                website: 'project.html'
+              },
+              USIP: {
+                code: 'USIP',
+                name: 'United States Institute of Peace (Reference Model)',
+                hq: 'Washington, D.C., USA',
+                region: 'North America',
+                focus: 'Conflict Analysis, Mediation Training & Rule of Law',
+                mandate: 'Provides open-access conflict resolution curricula, Track Two facilitation guides, and evidence-based peacebuilding frameworks adapted for student seminars.',
+                website: 'peacebuilding.html'
+              },
+              EPRA: {
+                code: 'EPRA',
+                name: 'European Peacebuilding & Regional Alliance',
+                hq: 'Brussels & Constanța Liaison',
+                region: 'Europe & Black Sea',
+                focus: 'Maritime Corridor Safety & Cross-Border Civil Society',
+                mandate: 'Supports port-to-port humanitarian logistics coordination, environmental monitoring, and multilingual civil society dialogues across Romania, Bulgaria, Ukraine, and Georgia.',
+                website: 'region.html'
+              },
+              IPRA: {
+                code: 'IPRA',
+                name: 'International Peace Research Association',
+                hq: 'Global Academic Network',
+                region: 'Global / Multilateral',
+                focus: 'Interdisciplinary Peace Research & Youth Education',
+                mandate: 'Connects university researchers and graduate fellows studying conflict transformation, ecological security, and nonviolent civic governance.',
+                website: 'documents.html'
+              },
+              UNIPAZ: {
+                code: 'UNIPAZ',
+                name: 'International Holistic University for Peace (UNIPAZ)',
+                hq: 'Brasília / International Chapters',
+                region: 'Global / Multilateral',
+                focus: 'Culture of Peace Education & Community Leadership',
+                mandate: 'Promotes holistic conflict prevention, community facilitator training, and intercultural dialogue programs across partner universities.',
+                website: 'organization.html'
+              },
+              OVIDIUS: {
+                code: 'OVIDIUS',
+                name: 'Ovidius University of Constanța — Maritime & History Desk',
+                hq: 'Constanța, Romania',
+                region: 'Europe & Black Sea',
+                focus: 'Black Sea Maritime History & Digital Civic Archives',
+                mandate: 'Co-hosts virtual student exchange colloquia and curates historical trade and peace-treaty datasets for the Black Sea interactive explorer.',
+                website: 'documents.html'
+              },
+              BATUMI: {
+                code: 'BATUMI',
+                name: 'Batumi Shota Rustaveli State University',
+                hq: 'Batumi, Georgia',
+                region: 'Europe & Black Sea',
+                focus: 'Eastern Black Sea Environmental Telemetry & Peace Studies',
+                mandate: 'Contributes coastal ecological datasets, Caucasus dialogue briefs, and collaborative graduate research seminars.',
+                website: 'region.html'
+              }
+            };
+
+            let selectedPartnerCode = 'NPI_NH';
+
+            function renderPartnerSpotlight(code) {
+              selectedPartnerCode = code;
+              const p = PARTNER_ORG_DICT[code] || PARTNER_ORG_DICT.NPI_NH;
+              document.getElementById('partnerSpotlightBox').innerHTML = `
+                <span style="font-size:11.5px; font-weight:800; color:#5eead4; letter-spacing:0.07em;">SELECTED PARTNER PROFILE &bull; ${p.code}</span>
+                <h4>${p.name}</h4>
+                <p><strong>Hub:</strong> ${p.hq} &nbsp;|&nbsp; <strong>Region:</strong> ${p.region}</p>
+                <p style="margin-bottom:0;">${p.mandate}</p>
+              `;
+            }
+
+            function filterPartnerDirectory() {
+              const q = document.getElementById('partnerSearchInput').value.trim().toLowerCase();
+              const region = document.getElementById('partnerRegionFilter').value;
+              const tbody = document.getElementById('partnerDirectoryBody');
+
+              const entries = Object.values(PARTNER_ORG_DICT).filter(item => {
+                const matchesRegion = (region === 'ALL' || item.region === region);
+                const matchesQuery = !q ||
+                  item.code.toLowerCase().includes(q) ||
+                  item.name.toLowerCase().includes(q) ||
+                  item.focus.toLowerCase().includes(q) ||
+                  item.hq.toLowerCase().includes(q);
+                return matchesRegion && matchesQuery;
+              });
+
+              if (entries.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">No matching partner organizations found.</td></tr>';
+                return;
+              }
+
+              tbody.innerHTML = entries.map(p => `
+                <tr style="${p.code === selectedPartnerCode ? 'background:#f0fdfa;' : ''}">
+                  <td><strong>${p.code}</strong></td>
+                  <td><strong>${p.name}</strong></td>
+                  <td>${p.hq}</td>
+                  <td><span class="badge">${p.region}</span></td>
+                  <td style="font-size:13px;">${p.focus}</td>
+                  <td>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="renderPartnerSpotlight('${p.code}'); filterPartnerDirectory();">
+                      View Profile
+                    </button>
+                  </td>
+                </tr>
+              `).join('');
+            }
+
+            function resetPartnerFilter() {
+              document.getElementById('partnerSearchInput').value = '';
+              document.getElementById('partnerRegionFilter').value = 'ALL';
+              filterPartnerDirectory();
+            }
+
+            // =========================================================================
+            // 2. PARTNERSHIP RECORDS & MOU LEDGER
+            // =========================================================================
+            const PARTNERSHIP_RECORDS = [
+              {
+                id: 'MOU-2026-01',
+                org: 'Rivier University CS Department',
+                program: 'COMP-699 Civic Software & Diplomacy Lab',
+                corridor: 'Nashua, NH (Host Anchor)',
+                date: 'Sep 14, 2026',
+                status: 'Active MoU'
+              },
+              {
+                id: 'MOU-2026-02',
+                org: 'Ovidius University of Constanța',
+                program: 'Black Sea Digital Maritime Archive & Student Colloquium',
+                corridor: 'Nashua, NH ↔ Constanța',
+                date: 'Oct 08, 2026',
+                status: 'Active MoU'
+              },
+              {
+                id: 'MOU-2026-03',
+                org: 'Batumi Shota Rustaveli State University',
+                program: 'Eastern Black Sea Coastal Telemetry & Peace Studies',
+                corridor: 'Nashua, NH ↔ Batumi',
+                date: 'Nov 03, 2026',
+                status: 'Joint Workshop'
+              },
+              {
+                id: 'MOU-2026-04',
+                org: 'European Peacebuilding & Regional Alliance (EPRA)',
+                program: 'Civilian Humanitarian Port Corridor Protocol',
+                corridor: 'Transatlantic Civic Network',
+                date: 'Nov 22, 2026',
+                status: 'Active MoU'
+              },
+              {
+                id: 'MOU-2026-05',
+                org: 'Greater Nashua Multicultural & Displaced Family Desk',
+                program: 'Trilingual Legal & Community Onboarding Clinic',
+                corridor: 'Nashua, NH ↔ Odesa',
+                date: 'Dec 04, 2026',
+                status: 'Joint Workshop'
+              }
+            ];
+
+            function renderPartnershipRecords() {
+              const tbody = document.getElementById('partnershipRecordsBody');
+              tbody.innerHTML = PARTNERSHIP_RECORDS.map(rec => `
+                <tr>
+                  <td><strong>${rec.id}</strong></td>
+                  <td><strong>${rec.org}</strong></td>
+                  <td>${rec.program}</td>
+                  <td>${rec.corridor}</td>
+                  <td style="font-size:12.5px; color:var(--muted);">${rec.date}</td>
+                  <td>
+                    <span class="${rec.status === 'Pending Ratification' ? 'status-pill-pending' : 'status-pill-active'}">
+                      ${rec.status}
+                    </span>
+                  </td>
+                </tr>
+              `).join('');
+            }
+
+            function addPartnershipRecord(e) {
+              e.preventDefault();
+              const org = document.getElementById('recOrgName').value.trim();
+              const program = document.getElementById('recProgramTitle').value.trim();
+              const corridor = document.getElementById('recHubRegion').value;
+              const status = document.getElementById('recStatus').value;
+              const nextNum = String(PARTNERSHIP_RECORDS.length + 1).padStart(2, '0');
+              const today = new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+
+              PARTNERSHIP_RECORDS.unshift({
+                id: `MOU-2026-${nextNum}`,
+                org,
+                program,
+                corridor,
+                date: today,
+                status
+              });
+              renderPartnershipRecords();
+              e.target.reset();
+            }
+
+            // =========================================================================
+            // 3. GAME 1: 3-DICE QUORUM & CONSENSUS SIMULATOR (GameDice)
+            // =========================================================================
+            const DICE_GLYPHS = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+            let diceRollsCount = 0;
+            let diceQuorumHits = 0;
+
+            function rollThreeDice() {
+              const d1 = Math.floor(Math.random() * 6) + 1;
+              const d2 = Math.floor(Math.random() * 6) + 1;
+              const d3 = Math.floor(Math.random() * 6) + 1;
+              const sum = d1 + d2 + d3;
+
+              document.getElementById('die1').textContent = DICE_GLYPHS[d1];
+              document.getElementById('die2').textContent = DICE_GLYPHS[d2];
+              document.getElementById('die3').textContent = DICE_GLYPHS[d3];
+
+              diceRollsCount++;
+              const isTriple = (d1 === d2 && d2 === d3);
+              const isPair = (d1 === d2 || d2 === d3 || d1 === d3);
+              const isHighQuorum = (sum >= 14);
+              const achieved = isTriple || isPair || isHighQuorum;
+
+              if (achieved) diceQuorumHits++;
+
+              const banner = document.getElementById('diceResultBanner');
+              if (isTriple) {
+                banner.style.background = '#dcfce7';
+                banner.style.color = '#166534';
+                banner.textContent = `🎉 UNANIMOUS TRIPLE (${d1}-${d2}-${d3}, Sum ${sum})! Full Tri-Hub Consensus Ratified.`;
+              } else if (achieved) {
+                banner.style.background = '#ecfdf5';
+                banner.style.color = '#065f46';
+                banner.textContent = `✓ QUORUM REACHED (${d1}-${d2}-${d3}, Sum ${sum}) — Joint Proposal Approved.`;
+              } else {
+                banner.style.background = '#f8fafc';
+                banner.style.color = '#334155';
+                banner.textContent = `Rolled ${d1}-${d2}-${d3} (Sum ${sum}) — Further mediation round needed.`;
+              }
+
+              document.getElementById('diceStatRolls').textContent = diceRollsCount;
+              document.getElementById('diceStatHits').textContent = diceQuorumHits;
+              document.getElementById('diceStatSum').textContent = sum;
+
+              const log = document.getElementById('diceHistoryLog');
+              const entry = document.createElement('div');
+              entry.textContent = `Round #${diceRollsCount}: [${d1}, ${d2}, ${d3}] → Sum ${sum} (${achieved ? 'Quorum ✓' : 'Continue'})`;
+              log.prepend(entry);
+            }
+
+            function resetDiceGame() {
+              diceRollsCount = 0;
+              diceQuorumHits = 0;
+              document.getElementById('die1').textContent = '⚀';
+              document.getElementById('die2').textContent = '⚂';
+              document.getElementById('die3').textContent = '⚄';
+              document.getElementById('diceStatRolls').textContent = '0';
+              document.getElementById('diceStatHits').textContent = '0';
+              document.getElementById('diceStatSum').textContent = '9';
+              document.getElementById('diceResultBanner').style.background = '#f1f5f9';
+              document.getElementById('diceResultBanner').style.color = '#0f172a';
+              document.getElementById('diceResultBanner').textContent = 'Click "Roll 3 Committee Dice" to run a consensus round.';
+              document.getElementById('diceHistoryLog').innerHTML = '';
+            }
+
+            // =========================================================================
+            // 4. GAME 2: 3-GUESS LOTTO OUT OF 49 (NEED AT LEAST 2 MATCHES)
+            // =========================================================================
+            let lottoDraws = 0;
+            let lottoWins = 0;
+
+            function quickPickLotto() {
+              const pool = Array.from({ length: 49 }, (_, i) => i + 1);
+              for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+              }
+              const picks = pool.slice(0, 3).sort((a, b) => a - b);
+              document.getElementById('lottoGuess1').value = picks[0];
+              document.getElementById('lottoGuess2').value = picks[1];
+              document.getElementById('lottoGuess3').value = picks[2];
+            }
+
+            function playLottoDraw() {
+              const g1 = parseInt(document.getElementById('lottoGuess1').value, 10);
+              const g2 = parseInt(document.getElementById('lottoGuess2').value, 10);
+              const g3 = parseInt(document.getElementById('lottoGuess3').value, 10);
+              const guesses = [g1, g2, g3];
+              const banner = document.getElementById('lottoResultBanner');
+
+              if (guesses.some(n => isNaN(n) || n < 1 || n > 49) || new Set(guesses).size !== 3) {
+                banner.style.background = '#fef2f2';
+                banner.style.color = '#991b1b';
+                banner.textContent = '⚠ Enter 3 unique numbers between 1 and 49.';
+                return;
+              }
+
+              // Draw 6 unique winning numbers out of 49
+              const pool = Array.from({ length: 49 }, (_, i) => i + 1);
+              for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+              }
+              const winning = pool.slice(0, 6).sort((a, b) => a - b);
+              const matched = guesses.filter(g => winning.includes(g));
+
+              lottoDraws++;
+              if (matched.length >= 2) {
+                lottoWins++;
+              }
+
+              document.getElementById('lottoDrawnBalls').innerHTML = winning.map(num => `
+                <div class="lotto-ball ${guesses.includes(num) ? 'hit' : ''}">${num}</div>
+              `).join('');
+
+              document.getElementById('lottoStatDraws').textContent = lottoDraws;
+              document.getElementById('lottoStatWins').textContent = lottoWins;
+              document.getElementById('lottoStatMatches').textContent = `${matched.length} / 3`;
+
+              if (matched.length >= 2) {
+                banner.style.background = '#dcfce7';
+                banner.style.color = '#166534';
+                banner.textContent = `🎉 FELLOWSHIP AWARDED! Matched ${matched.length} of 3 numbers (${matched.join(', ')}) out of 49!`;
+              } else {
+                banner.style.background = '#f8fafc';
+                banner.style.color = '#334155';
+                banner.textContent = matched.length === 1
+                  ? `Matched 1 number (${matched[0]}). Need at least 2 matches out of 49 — try another draw!`
+                  : '0 matches this round. Need at least 2 matches out of 49 — try again!';
+              }
+            }
+
+            function resetLottoGame() {
+              lottoDraws = 0;
+              lottoWins = 0;
+              document.getElementById('lottoStatDraws').textContent = '0';
+              document.getElementById('lottoStatWins').textContent = '0';
+              document.getElementById('lottoStatMatches').textContent = '0 / 3';
+              document.getElementById('lottoDrawnBalls').innerHTML =
+                '<div class="lotto-ball">?</div>'.repeat(6);
+              document.getElementById('lottoResultBanner').style.background = '#f1f5f9';
+              document.getElementById('lottoResultBanner').style.color = '#0f172a';
+              document.getElementById('lottoResultBanner').textContent = 'Match 2 or 3 numbers out of 49 to win a fellowship seat!';
+            }
+
+            // Initialize Partner Directory & MoU Records on load
+            renderPartnerSpotlight('NPI_NH');
+            filterPartnerDirectory();
+            renderPartnershipRecords();
+    </script>
+</body>
+</html>

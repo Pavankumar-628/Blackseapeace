@@ -1,0 +1,168 @@
+<script src="js/npi-app.js"></script>
+<script>
+        // @ts-nocheck
+        const API_URL = 'assets/practice13/practice13_api_PB.php';
+        const byId = (id) => document.getElementById(id);
+
+        let candidates = [
+          { id: 1, name: 'Pavan Kumar Borra', track: 'MS Computer Science (Rivier)', slogan: 'Full-Stack Civic Tech, Open Data & Black Sea Youth Diplomacy', votes: 24 },
+          { id: 2, name: 'Elena Popescu', track: 'International Mediation Fellow', slogan: 'Cross-Border Maritime Corridors & Transparent Grant Governance', votes: 19 },
+          { id: 3, name: 'Dr. Marcus Vance', track: 'Peace & Conflict Studies Lead', slogan: 'Academic Symposiums & Student-Led Community Mediation', votes: 15 },
+          { id: 4, name: 'Taras Kovalenko', track: 'Environmental Security Cohort', slogan: 'Coastal Youth Exchange & Sustainable Port Cooperation', votes: 12 }
+        ];
+        let auditLogs = [{ voter: 'Rivier MSCS Cohort #1', candidate: 'Pavan Kumar Borra', time: '2026-12-07 18:10' }];
+        let projects = [
+          { id: 1, code: 'NPI-101', title: 'Black Sea Youth Diplomacy & Coding Exchange', budget: 45000, stars: 48, count: 10 },
+          { id: 2, code: 'NPI-102', title: 'Greater Nashua Community Mediation Clinics', budget: 14500, stars: 39, count: 8 },
+          { id: 3, code: 'NPI-103', title: 'Humanitarian Maritime Logistics Corridor', budget: 68000, stars: 57, count: 12 },
+          { id: 4, code: 'NPI-104', title: 'Caucasus-Black Sea Environmental Peace Forum', budget: 22000, stars: 31, count: 7 }
+        ];
+        let reviews = [{ project: 'NPI-101', reviewer: 'Sarah Jenkins', stars: 5, comment: 'Strong cross-cultural student participation.' }];
+
+        function showBanner(msg, isWarn = false) {
+          const al = byId('p13Alert');
+          if (!al) return;
+          al.textContent = msg;
+          al.style.background = isWarn ? '#fef3c7' : '#ecfdf5';
+          al.style.borderColor = isWarn ? '#f59e0b' : '#6ee7b7';
+          al.style.color = isWarn ? '#92400e' : '#065f46';
+          al.style.display = 'block';
+        }
+
+        async function syncWithMySQL(payload = null) {
+          const badge = byId('dbSchemaBadge');
+          try {
+            const opts = payload
+              ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }
+              : { method: 'GET' };
+            const res = await fetch(API_URL, opts);
+            const data = await res.json();
+            if (data && data.ok) {
+              candidates = data.candidates;
+              auditLogs = data.auditLogs;
+              projects = data.projects;
+              reviews = data.reviews;
+              if (badge) badge.textContent = `Live MySQL Connected: ${data.schema}`;
+              renderElection();
+              renderRatings();
+              return true;
+            }
+          } catch (e) {
+            if (badge) badge.textContent = 'Offline Preview Mode (Open via http://localhost or csmysql to save to MySQL)';
+          }
+          renderElection();
+          renderRatings();
+          return false;
+        }
+
+        function renderElection() {
+          const total = candidates.reduce((s, c) => s + c.votes, 0);
+          const kpiVotes = byId('kpiTotalVotes');
+          const candList = byId('candidateList');
+          const auditBody = byId('auditLogBody');
+
+          if (kpiVotes) kpiVotes.textContent = String(total);
+          if (candList) {
+            candList.innerHTML = [...candidates].sort((a, b) => b.votes - a.votes).map(c => {
+              const pct = total ? ((c.votes / total) * 100).toFixed(1) : '0';
+              return `<div style="padding:10px 0; border-bottom:1px solid var(--border);"><div style="display:flex; justify-content:space-between; align-items:center;"><div><strong>${c.name}</strong> <span class="badge">${c.track}</span></div><button class="btn btn-teal" onclick="castVote(${c.id})">Vote (${c.votes} · ${pct}%)</button></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+            }).join('');
+          }
+          if (auditBody) {
+            auditBody.innerHTML = auditLogs.slice(0, 8).map(a => `<tr><td>${a.voter}</td><td><strong>${a.candidate}</strong></td><td>${a.time}</td></tr>`).join('');
+          }
+        }
+
+        async function castVote(id) {
+          const voterInput = byId('voterLabelInput');
+          const voter = (voterInput && 'value' in voterInput ? voterInput.value.trim() : '') || 'Nashua Peace Initiative Student';
+          const saved = await syncWithMySQL({ action: 'vote', candidate_id: id, voter });
+          if (saved) {
+            showBanner(`✓ Vote saved permanently to MySQL via CALL sp_CastClassPresidentVote(${id}, '${voter}').`);
+          } else {
+            const c = candidates.find(x => x.id === id);
+            if (c) c.votes++;
+            auditLogs.unshift({ voter, candidate: c ? c.name : 'Candidate', time: new Date().toLocaleTimeString() });
+            renderElection();
+            showBanner('⚠️ Opened via file:// — run via http://localhost or csmysql so MySQL persists votes across refresh.', true);
+          }
+        }
+
+        async function addCandidate(e) {
+          e.preventDefault();
+          const nameEl = byId('newCandName');
+          const trackEl = byId('newCandTrack');
+          const voterEl = byId('voterLabelInput');
+          const name = nameEl && 'value' in nameEl ? nameEl.value.trim() : '';
+          const track = trackEl && 'value' in trackEl ? trackEl.value.trim() : '';
+          const voter = (voterEl && 'value' in voterEl ? voterEl.value.trim() : '') || 'Write-In Nomination';
+          e.target.reset();
+          const saved = await syncWithMySQL({ action: 'add_candidate', name, track, voter });
+          if (saved) {
+            showBanner(`✓ Candidate "${name}" inserted into MySQL table class_president_candidates! Refreshing will keep this record.`);
+          } else {
+            candidates.push({ id: Date.now(), name, track, slogan: 'Write-In', votes: 1 });
+            renderElection();
+            showBanner('⚠️ Opened via file:// — run via http://localhost or csmysql so MySQL saves new candidates permanently.', true);
+          }
+        }
+
+        function renderRatings() {
+          const kpiRev = byId('kpiTotalReviews');
+          const sel = byId('rateProjectSelect');
+          const cards = byId('projectRatingCards');
+          const feed = byId('reviewFeed');
+
+          if (kpiRev) kpiRev.textContent = String(projects.reduce((s, p) => s + p.count, 0));
+          if (sel) sel.innerHTML = projects.map(p => `<option value="${p.id}">${p.code} — ${p.title}</option>`).join('');
+          if (cards) {
+            cards.innerHTML = projects.map(p => `<div style="padding:10px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between;"><div><span class="badge">${p.code}</span> <strong>${p.title}</strong></div><strong style="color:#d97706;">★ ${(p.stars / Math.max(p.count, 1)).toFixed(2)} / 5.0</strong></div>`).join('');
+          }
+          if (feed) {
+            feed.innerHTML = reviews.slice(0, 5).map(r => `<div style="padding:8px; background:#f8fafc; border-radius:6px; margin-bottom:6px; font-size:13px;"><strong>${r.reviewer}</strong> (${r.project}): ${'★'.repeat(r.stars)} — ${r.comment}</div>`).join('');
+          }
+        }
+
+        async function submitProjectRating(e) {
+          e.preventDefault();
+          const projEl = byId('rateProjectSelect');
+          const starEl = byId('starScoreSelect');
+          const revEl = byId('reviewerNameInput');
+          const commEl = byId('reviewCommentInput');
+
+          const pid = parseInt(projEl && 'value' in projEl ? projEl.value : '1', 10);
+          const stars = parseInt(starEl && 'value' in starEl ? starEl.value : '5', 10);
+          const reviewer = (revEl && 'value' in revEl ? revEl.value.trim() : '') || 'Pavan Kumar Borra';
+          const comment = commEl && 'value' in commEl ? commEl.value.trim() : '';
+          if (commEl && 'value' in commEl) commEl.value = '';
+
+          const saved = await syncWithMySQL({ action: 'rate_project', project_id: pid, reviewer, stars, comment });
+          if (saved) {
+            showBanner(`✓ ${stars}-star review saved permanently to MySQL via CALL sp_SubmitProjectRating().`);
+          } else {
+            const p = projects.find(x => x.id === pid);
+            if (p) { p.stars += stars; p.count += 1; }
+            reviews.unshift({ project: p ? p.code : 'NPI', reviewer, stars, comment });
+            renderRatings();
+            showBanner('⚠️ Opened via file:// — run via http://localhost or csmysql so MySQL saves ratings permanently.', true);
+          }
+        }
+
+        async function askForWeather() {
+          const hubEl = byId('weatherHubSelect');
+          const idx = parseInt(hubEl && 'value' in hubEl ? hubEl.value : '0', 10) || 0;
+          const h = NPI_HUBS[idx];
+          const box = byId('weatherResultCard');
+          if (!box) return;
+          box.innerHTML = `<h3>Querying Open-Meteo for ${h.city}...</h3>`;
+          try {
+            const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${h.lat}&longitude=${h.lon}&current_weather=true&temperature_unit=fahrenheit&windspeed_unit=mph`);
+            const cw = (await res.json()).current_weather;
+            box.innerHTML = `<span class="badge">${h.code} · OPEN-METEO REST JSON</span><h3 style="margin-top:8px;">${h.city}, ${h.region}</h3><p><strong>Temperature:</strong> ${cw.temperature} °F | <strong>Wind:</strong> ${cw.windspeed} mph | <strong>Sky:</strong> ${decodeWmo(cw.weathercode)}</p><p style="font-size:12px; color:var(--muted);">Observed UTC: ${cw.time}</p>`;
+          } catch {
+            box.innerHTML = `<p>Unable to reach API; use <code>ask_weather_api_PB.php</code>.</p>`;
+          }
+        }
+
+        syncWithMySQL();
+</script>

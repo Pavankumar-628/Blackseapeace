@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback | Nashua Peace Building Initiative</title>
+  <link rel="stylesheet" href="css/npi-style.css">
+</head>
+<body>
+  <header class="npi-header">
+    <div class="header-top">
+      <a href="project.html" class="brand">
+        <span class="brand-badge">NPI</span>
+        <div>
+          <span class="brand-title">Nashua Peace Building Initiative</span>
+          <span class="brand-sub">Full-Stack Web Application | Student Developer: Pavan Kumar Borra</span>
+        </div>
+      </a>
+      <div class="header-external-links">
+        <a href="index.html" class="ext-btn ext-portfolio">← Back to Portfolio</a>
+        <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="ext-btn ext-class">← Back to Class Website</a>
+      </div>
+    </div>
+    <nav class="nav-tabs-wrap" aria-label="Project Pages">
+      <div class="nav-tabs">
+        <a href="project.html" class="nav-link">🏠 Home</a>
+        <a href="region.html" class="nav-link">🌍 Region Explorer</a>
+        <a href="peacebuilding.html" class="nav-link">🕊️ Peacebuilding</a>
+        <a href="partnerships.html" class="nav-link">🤝 Partnerships</a>
+        <a href="organization.html" class="nav-link">🏛️ Organization</a>
+        <a href="ngo-registration.html" class="nav-link">📋 NGO Registration</a>
+        <a href="documents.html" class="nav-link">📄 Documents</a>
+        <a href="class-work.html" class="nav-link">💻 Peace Operations & JS</a>
+        
+        <a href="practice11.html" class="nav-link">🐘 Fleet &amp; Cipher (PHP)</a>
+        <a href="practice13.html" class="nav-link highlight-link">🗄️ Vote &amp; Weather (MySQL/PHP/API)</a>
+        <a href="get-involved.html" class="nav-link">🙋 Get Involved</a>
+        <a href="about.html" class="nav-link">ℹ️ About</a>
+        <a href="feedback.html" class="nav-link active">💬 Feedback</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-hdr"><span class="kicker">Community &amp; Peer Review</span><h2>Submit Project Feedback</h2></div>
+    <div id="fbAlert" class="alert-box" style="display:none;"></div>
+    <div class="card" style="max-width:650px;">
+      <form onsubmit="submitFeedback(event)">
+        <div class="form-group"><label>Your Name</label><input id="fbName" class="input" required placeholder="Enter your name"></div>
+        <div class="form-group"><label>Email Address</label><input id="fbEmail" type="email" class="input" required placeholder="student@rivier.edu"></div>
+        <div class="form-group"><label>Feedback Message</label><textarea id="fbMsg" rows="4" required placeholder="Share your feedback..."></textarea></div>
+        <button type="submit" class="btn btn-teal">Send Feedback</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="npi-footer">
+    <p><strong>Notice:</strong> This project is an academic full-stack web application for the Nashua–Black Sea Peace Building Initiative.</p>
+    <p style="margin:6px 0;">HTML5 · CSS3 · JavaScript (ES6+) · PHP 8 · MySQL (csmysql.campus.rivier.edu)</p>
+    <p style="color:#ffffff; margin-bottom:8px;">&copy; 2026 <strong>Pavan Kumar Borra</strong> — Nashua Peace Initiative | Nashua–Black Sea Peace Initiative. All Rights Reserved.</p>
+    <p>
+      <a href="index.html">← Back to Portfolio</a> &nbsp;|&nbsp;
+      <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html">Nashua–Black Sea Regional Initiative</a>
+    </p>
+  </footer>
+
+  <script src="js/npi-app.js"></script>
+  <script>
+    function submitFeedback(e) {
+      e.preventDefault();
+      const a = document.getElementById('fbAlert');
+      a.textContent = `Thank you, ${document.getElementById('fbName').value}! Feedback recorded.`;
+      a.style.display = 'block';
+      e.target.reset();
+    }
+    </script>
+</body>
+</html>

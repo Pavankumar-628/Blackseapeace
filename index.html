@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pavan Kumar Borra | Full Stack Developer &amp; CS Graduate Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Poppins", sans-serif; background: #f4f7fb; color: #0f172a; line-height: 1.7; transition: 0.3s; }
+    .navbar {
+      width: 100%; padding: 15px 6%; display: flex; justify-content: space-between; align-items: center;
+      position: fixed; top: 0; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      z-index: 1000; border-bottom: 1px solid #e2e8f0;
+    }
+    .logo { font-size: 22px; font-weight: 700; color: #0f172a; }
+    .logo span { color: #1d4ed8; }
+    .navbar ul { display: flex; list-style: none; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .navbar a { text-decoration: none; color: #334155; font-weight: 500; font-size: 13.5px; transition: 0.2s; }
+    .navbar a:hover { color: #1d4ed8; }
+    .nav-project-pill { background: #1d4ed8; color: #ffffff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600 !important; }
+    .nav-project-pill:hover { background: #1e40af; }
+    .nav-class-pill { background: #0f172a; color: #ffffff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600 !important; }
+    .nav-class-pill:hover { background: #1e3a8a; }
+    #theme-btn { border: none; background: #eff6ff; color: #1d4ed8; padding: 8px 12px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 118px 8% 76px; background: linear-gradient(135deg, #eff6ff 0%, #ffffff 65%, #f8fafc 100%); }
+    .hero-content { width: 100%; max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 56px; align-items: center; }
+    .welcome { color: #1d4ed8; font-size: 12.5px; font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; }
+    .hero h1 { font-size: 46px; line-height: 1.18; margin-bottom: 10px; color: #0f172a; }
+    .hero h1 span { color: #1d4ed8; }
+    .hero h2 { font-size: 19px; font-weight: 500; color: #475569; margin-bottom: 16px; }
+    .hero-description { max-width: 660px; color: #475569; font-size: 15px; margin-bottom: 22px; }
+    .npi-launcher-box {
+      margin: 20px 0 24px; padding: 22px; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #f8fafc;
+      border: 1px solid #2563eb; border-radius: 14px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+    }
+    .npi-launcher-box h3 { font-size: 18px; color: #7dd3fc; margin-bottom: 8px; }
+    .npi-launcher-box p { font-size: 14px; color: #e2e8f0; margin-bottom: 16px; }
+    .launcher-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 13.5px; transition: 0.25s; display: inline-block; }
+    .primary-btn { background: #1d4ed8; color: #ffffff; }
+    .primary-btn:hover { background: #1e40af; }
+    .royal-btn { background: #2563eb; color: #ffffff; }
+    .royal-btn:hover { background: #1d4ed8; }
+    .slate-btn { background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(147, 197, 253, 0.35); }
+    .slate-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .secondary-btn { border: 1.5px solid #1d4ed8; color: #1d4ed8; background: #ffffff; }
+    .secondary-btn:hover { background: #eff6ff; }
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .website-url { margin-top: 20px; font-size: 13.5px; color: #475569; }
+    .website-url a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+    .website-url a:hover { text-decoration: underline; }
+    .hero-image { display: flex; justify-content: center; align-items: center; }
+    .hero-image img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      border: 8px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(29, 78, 216, 0.22);
+    }
+    .section { padding: 84px 8%; }
+    .section-title { text-align: center; margin-bottom: 46px; }
+    .section-title > p:first-child { color: #1d4ed8; font-weight: 700; letter-spacing: 2px; font-size: 12.5px; text-transform: uppercase; }
+    .section-title h2 { font-size: 34px; margin-top: 6px; color: #0f172a; }
+    .about-container, .practice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 1140px; margin: auto; }
+    .about-card, .skills-card, .practice-card, .course-card, .project-card, .education-card, .exp-card {
+      background: #ffffff; padding: 28px; border-radius: 15px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05); border: 1px solid #e2e8f0;
+    }
+    .skills-group { margin-top: 12px; }
+    .skills-group-label { font-size: 12px; font-weight: 700; color: #1d4ed8; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .skills span { background: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; padding: 5px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 500; }
+    .exp-container { max-width: 1140px; margin: auto; display: grid; gap: 22px; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .exp-role { font-size: 19px; font-weight: 700; color: #0f172a; }
+    .exp-company { font-size: 15px; font-weight: 600; color: #1d4ed8; }
+    .exp-date { background: #eff6ff; color: #1e40af; font-size: 12.5px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+    .exp-list { padding-left: 18px; color: #475569; font-size: 14.5px; }
+    .exp-list li { margin-bottom: 6px; }
+    .education-section { background: #eef3fa; }
+    .education-container { max-width: 1140px; margin: auto; display: grid; gap: 20px; }
+    .education-card { display: flex; gap: 20px; align-items: center; }
+    .course-grid { max-width: 1200px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .project-grid { max-width: 1200px; margin: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .course-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .course-code { display: inline-block; background: #eff6ff; color: #1d4ed8; padding: 4px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700; }
+    .status-done { background: #dbeafe; color: #1e40af; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .status-progress { background: #e0e7ff; color: #3730a3; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .course-meta { font-size: 13px; color: #64748b; margin-top: 6px; }
+    .featured-npi-card { border: 2px solid #1d4ed8; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%); display: flex; flex-direction: column; justify-content: space-between; }
+    .practice-section { background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%); }
+    .practice-number { color: #1d4ed8; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .practice-card h3 { font-size: 18px; margin-bottom: 8px; color: #0f172a; }
+    .practice-card p { font-size: 14px; color: #475569; }
+    .practice-link { color: #1d4ed8; font-weight: 600; text-decoration: none; display: inline-block; margin-top: 12px; font-size: 14px; }
+    .practice-link:hover { text-decoration: underline; }
+    .contact-section { padding: 76px 20px; text-align: center; background: #0f172a; color: #ffffff; }
+    footer { background: #020617; color: #94a3b8; text-align: center; padding: 24px; font-size: 13.5px; }
+    footer a { color: #60a5fa; text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    body.dark-mode { background: #0b1120; color: #e2e8f0; }
+    body.dark-mode .navbar { background: #0f172a; border-color: #1e293b; }
+    body.dark-mode .navbar a, body.dark-mode .logo { color: #f8fafc; }
+    body.dark-mode .about-card, body.dark-mode .skills-card, body.dark-mode .course-card,
+    body.dark-mode .project-card, body.dark-mode .practice-card, body.dark-mode .education-card,
+    body.dark-mode .exp-card {
+      background: #111827; color: #e2e8f0; border-color: #1e293b;
+    }
+    body.dark-mode .exp-role, body.dark-mode .practice-card h3, body.dark-mode .section-title h2, body.dark-mode .hero h1 { color: #f8fafc; }
+    body.dark-mode .exp-list, body.dark-mode .practice-card p, body.dark-mode .hero-description { color: #cbd5e1; }
+    body.dark-mode .hero { background: linear-gradient(135deg, #0f172a, #090d16); }
+    body.dark-mode .education-section, body.dark-mode .practice-section { background: #0f172a; }
+    body.dark-mode .hero-image img { border-color: #1e293b; }
+    @media (max-width: 900px) {
+      .hero-content, .about-container, .course-grid, .project-grid, .practice-grid { grid-template-columns: 1fr; }
+      .hero-image { order: -1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Pavan Kumar Borra<span>.</span></div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="project.html" class="nav-project-pill">🌐 Nashua Peace Project</a></li>
+        <li><a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="nav-class-pill">← Back to Class</a></li>
+      </ul>
+    </nav>
+    <button id="theme-btn" aria-label="Toggle dark mode">☾</button>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="welcome">FULL STACK DEVELOPER &amp; M.S. COMPUTER SCIENCE PORTFOLIO</p>
+        <h1>Hi, I'm <span>Pavan Kumar Borra</span></h1>
+        <h2>Full Stack Developer (Angular &amp; .NET) | M.S. Computer Science Candidate — Rivier University</h2>
+
+        <div class="npi-launcher-box">
+          <h3>🌐 Featured Web Application: Nashua Peace Building Initiative</h3>
+          <p>Transatlantic civic diplomacy and Black Sea regional coordination platform featuring interactive hub mapping, partner grant governance, maritime security tools, and live community polling.</p>
+          <div class="launcher-actions">
+            <a href="project.html" class="btn royal-btn">🚀 Open Nashua Peace Project</a>
+            <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="btn slate-btn">← Back to Class Website</a>
+          </div>
+        </div>
+
+        <p class="hero-description">
+          Results-driven Programmer Analyst and Full Stack Developer with 2.5+ years of enterprise experience at Cognizant building scalable governance dashboards, REST APIs, and automated Azure DevOps CI/CD pipelines. Currently completing a Master of Science in Computer Science at Rivier University (Expected Dec 2026).
+        </p>
+
+        <div class="hero-buttons">
+          <a href="project.html" class="btn primary-btn">Explore Nashua Peace Initiative</a>
+          <a href="https://github.com/Pavankumar-628/NashuaPeaceInitiative" target="_blank" class="btn secondary-btn">View GitHub Repository</a>
+        </div>
+
+        <div class="website-url">
+          <strong>Location:</strong> Framingham, MA &nbsp;|&nbsp;
+          <strong>Email:</strong> <a href="mailto:pavankumaree28@gmail.com">pavankumaree28@gmail.com</a> &nbsp;|&nbsp;
+          <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/pavankumar628/" target="_blank">linkedin.com/in/pavankumar628</a> &nbsp;|&nbsp;
+          <strong>GitHub:</strong> <a href="https://github.com/Pavankumar-628/NashuaPeaceInitiative" target="_blank">github.com/Pavankumar-628</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="IMG_20251130_234714.jpg" alt="Pavan Kumar Borra" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='images/pavan.jpg';}else{this.style.display='none';}">
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="section-title"><p>ABOUT ME</p><h2>Professional Summary &amp; Technical Skills</h2></div>
+    <div class="about-container">
+      <div class="about-card">
+        <h3>Professional Profile</h3>
+        <p style="margin-bottom:12px;">
+          Full Stack Developer experienced in designing high-performance web applications, enterprise KPI governance dashboards, and automated multi-environment release workflows across DEV, SIT, UAT, and PROD.
+        </p>
+        <p style="margin-bottom:14px;">
+          Delivered customized software solutions for Fortune 500 and Tier-1 global accounts including <strong>Nike, Mattel, Centrica, DirecTV, CoreLogic, and Merck</strong>, while currently advancing graduate research in database systems, computer security, and web engineering at Rivier University.
+        </p>
+        <div class="skills-group">
+          <div class="skills-group-label">Certifications &amp; Honors</div>
+          <div class="skills">
+            <span>Fundamentals of AI (NASSCOM)</span>
+            <span>Joy of Computing using Python (NPTEL)</span>
+            <span>Programming for Everybody (Coursera)</span>
+            <span>North South Foundation Scholar (3×)</span>
+          </div>
+        </div>
+      </div>
+      <div class="skills-card">
+        <h3>Technical Competencies</h3>
+        <div class="skills-group">
+          <div class="skills-group-label">Front-End Development skills</div>
+          <div class="skills">
+            <span>Angular (8–16)</span><span>TypeScript</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span>
+          </div>
+        </div>
+        <div class="skills-group">
+          <div class="skills-group-label">Back-End, Databases &amp; Cloud</div>
+          <div class="skills">
+            <span>Basic ASP.NET</span><span>Python</span><span>Java</span>
+            <span>SQL Server</span><span>MySQL</span><span>Stored Procedures</span><span>REST APIs</span><span>Azure DevOps CI/CD</span><span>Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="section" style="background:#ffffff;">
+    <div class="section-title"><p>EXPERIENCE</p><h2>Industry Background</h2></div>
+    <div class="exp-container">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Programmer Analyst — Full Stack Developer</div>
+            <div class="exp-company">Cognizant Technology Solutions · Hyderabad, India</div>
+          </div>
+          <span class="exp-date">August 2022 – December 2024</span>
+        </div>
+        <ul class="exp-list">
+          <li>Engineered modular web interfaces and analytical dashboards using <strong>Angular 16</strong> and <strong>ASP.NET</strong> to improve application responsiveness and executive reporting.</li>
+          <li>Designed custom analytical filters and KPI metric engines for the enterprise Performance Governance platform.</li>
+          <li>Delivered tailored governance solutions for Tier-1 accounts including <strong>Nike, Mattel, Centrica, DirecTV, CoreLogic, and Merck</strong> by consolidating multi-source enterprise data.</li>
+          <li>Managed build processes, release promotions, and Azure DevOps Git-based CI/CD pipelines across <strong>DEV, SIT, UAT, and PROD</strong> environments.</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Software Engineering Intern</div>
+            <div class="exp-company">Cognizant Technology Solutions · Hyderabad, India</div>
+          </div>
+          <span class="exp-date">March 2022 – July 2022</span>
+        </div>
+        <ul class="exp-list">
+          <li>Completed intensive training in front-end web architecture (HTML5, CSS3, JavaScript) and full-stack software development practices.</li>
+          <li>Implemented object-oriented and algorithmic modules utilizing <strong>C#</strong> and <strong>Python</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="section education-section">
+    <div class="section-title"><p>EDUCATION</p><h2>Academic Degrees</h2></div>
+    <div class="education-container">
+      <div class="education-card">
+        <div style="font-size:36px;">🎓</div>
+        <div>
+          <h3>Master of Science in Computer Science</h3>
+          <h4 style="color:#1d4ed8;">Rivier University — Nashua, New Hampshire, USA</h4>
+          <p>January 2025 – December 2026 (Expected) | Focus on Full-Stack Web Applications, Database Management Systems, Algorithms, and Computer Security.</p>
+        </div>
+      </div>
+      <div class="education-card">
+        <div style="font-size:36px;">🎓</div>
+        <div>
+          <h3>Bachelor of Technology in Electrical &amp; Electronics Engineering (GPA: 8.02)</h3>
+          <h4 style="color:#1d4ed8;">Lakireddy Bali Reddy College of Engineering (LBRCE) — India</h4>
+          <p>June 2019 – May 2022 | Engineering coursework in programming, control systems, and embedded hardware.</p>
+        </div>
+      </div>
+      <div class="education-card">
+        <div style="font-size:36px;">📜</div>
+        <div>
+          <h3>Diploma in Electrical &amp; Electronics Engineering (93.5%)</h3>
+          <h4 style="color:#1d4ed8;">AANM &amp; VVRSR Polytechnic — India</h4>
+          <p>June 2016 – April 2019 | Graduated with distinction in foundational electrical and computing systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses" class="section">
+    <div class="section-title"><p>GRADUATE COURSEWORK</p><h2>M.S. Computer Science Courses at Rivier University</h2></div>
+    <div class="course-grid">
+      <div class="course-card">
+        <div class="course-header"><span class="course-code">COMP-699</span><span class="status-progress">In Progress · FA26</span></div>
+        <h3>Professional Seminar (Nashua Peace Initiative)</h3>
+        <p class="course-meta">3 Credits | Capstone full-stack web engineering &amp; civic diplomacy platform.</p>
+        <a href="project.html" class="practice-link">Open Nashua Peace Project →</a>
+      </div>
+      <div class="course-card">
+        <div class="course-header"><span class="course-code">COMP-572</span><span class="status-progress">In Progress · FA26</span></div>
+        <h3>Computer Security</h3>
+        <p class="course-meta">3 Credits | Network defense, cryptography, access control, and security auditing.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-header"><span class="course-code">COMP-560</span><span class="status-done">Completed · Grade: A</span></div>
+        <h3>Python Programming</h3>
+        <p class="course-meta">Term: FA26 | 3 Credits | Data structures, scripting, automation, and analytical workflows.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-header"><span class="course-code">COMP-597</span><span class="status-done">Completed · Grade: A</span></div>
+        <h3>Multimedia and Web Development</h3>
+        <p class="course-meta">Term: SP26 | 3 Credits | Responsive UI design, interactive web media, and modern standards.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-header"><span class="course-code">COMP-610</span><span class="status-done">Completed · Grade: A</span></div>
+        <h3>Database Management Systems</h3>
+        <p class="course-meta">Term: SP26 | 3 Credits | Relational schema normalization, SQL querying, and transactions.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-header"><span class="course-code">COMP-557</span><span class="status-done">Completed · Grade: B</span></div>
+        <h3>Algorithms</h3>
+        <p class="course-meta">Term: SP26 | 3 Credits | Algorithmic complexity, graph traversal, and optimization techniques.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-header"><span class="course-code">COMP-585</span><span class="status-done">Completed · Grade: A</span></div>
+        <h3>Java Programming</h3>
+        <p class="course-meta">Term: FA25 | 3 Credits | Object-oriented software architecture and enterprise Java patterns.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-header"><span class="course-code">COMP-554</span><span class="status-done">Completed · Grade: A</span></div>
+        <h3>Operating Systems</h3>
+        <p class="course-meta">Term: FA25 | 3 Credits | Process scheduling, concurrency, memory management, and file systems.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-header"><span class="course-code">COMP-556</span><span class="status-done">Completed · Grade: A</span></div>
+        <h3>Computer Architecture</h3>
+        <p class="course-meta">Term: FA25 | 3 Credits | Processor organization, instruction pipelines, and memory hierarchy.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-header"><span class="course-code">COMP-553</span><span class="status-done">Completed · Grade: A</span></div>
+        <h3>Networking Technologies</h3>
+        <p class="course-meta">Term: SP25 | 3 Credits | TCP/IP protocols, routing, subnetting, and network diagnostics.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-header"><span class="course-code">COMP-505</span><span class="status-done">Completed · Grade: A</span></div>
+        <h3>Computer Science Fundamentals</h3>
+        <p class="course-meta">Term: SP25 | 3 Credits | Core computational theory, data abstraction, and discrete structures.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-header"><span class="course-code">COMP-552</span><span class="status-done">Completed · Grade: B</span></div>
+        <h3>Object-Oriented Design</h3>
+        <p class="course-meta">Term: SP25 | 3 Credits | UML modeling, SOLID design principles, and modular system design.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="section-title"><p>FEATURED WORK</p><h2>Software Engineering Projects</h2></div>
+    <div class="project-grid">
+      <div class="project-card featured-npi-card">
+        <div>
+          <div style="font-size:36px; margin-bottom:8px;">🌐</div>
+          <h3>Nashua Peace Building Initiative</h3>
+          <p style="margin-top:8px; color:#475569;">
+            A multi-page civic diplomacy and regional coordination platform linking Nashua, New Hampshire with Black Sea port communities in Constanta, Odesa, and Batumi through interactive regional mapping, partner grant governance, secure diplomatic communications, and community polling.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+          <a href="project.html" class="btn primary-btn">Open Nashua Peace Project →</a>
+          <a href="https://github.com/Pavankumar-628/NashuaPeaceInitiative" target="_blank" class="btn secondary-btn">GitHub Source</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div>
+          <div style="font-size:36px; margin-bottom:8px;">📊</div>
+          <h3>Enterprise Performance Governance Dashboard</h3>
+          <p style="margin-top:8px; color:#475569;">
+            Scalable Angular 16 and ASP.NET executive analytics platform engineered at Cognizant with custom KPI metric engines, multi-account data consolidation, and automated Azure DevOps CI/CD release pipelines for global enterprise clients.
+          </p>
+        </div>
+        <div style="margin-top:18px;">
+          <span class="course-code">Angular 16 · ASP.NET · SQL Server · Azure DevOps</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice" class="section practice-section">
+    <div class="section-title"><p>PLATFORM HIGHLIGHTS</p><h2>Nashua Peace Initiative Regional Modules</h2></div>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <div class="practice-number">Black Sea Map</div>
+        <h3>Regional Geo-Explorer &amp; Partner Directory</h3>
+        <p>Interactive lookup directory for regional banking, logistics, and institutional partners paired with a 6-nation Black Sea littoral explorer and civic knowledge assessment.</p>
+        <a href="documents.html" class="practice-link">Open Black Sea Map Page →</a>
+      </div>
+      <div class="practice-card">
+        <div class="practice-number">Grants &amp; Delegates</div>
+        <h3>Delegate Registry &amp; Peace Grant Allocation</h3>
+        <p>Relational records and interactive tools for tracking peacebuilding delegates, calculating community grant funding, and scheduling transatlantic mediation workshops.</p>
+        <a href="class-work.html" class="practice-link">Open Grants &amp; Delegates Page →</a>
+      </div>
+      <div class="practice-card">
+        <div class="practice-number">Fleet &amp; Cipher</div>
+        <h3>Youth Coding Exchange, Diplomatic Cipher &amp; Fleet Audit</h3>
+        <p>Interactive youth coding fellowship roster with exportable records, cryptographic message encoding for diplomatic dispatches, and humanitarian maritime corridor auditing.</p>
+        <a href="practice11.html" class="practice-link">Open Fleet &amp; Cipher Page →</a>
+      </div>
+      <div class="practice-card">
+        <div class="practice-number">Council Vote &amp; Weather</div>
+        <h3>Community Leadership Voting, Ratings &amp; Live Hub Weather</h3>
+        <p>Live council priority voting, 5-star initiative evaluations, system health verification, and real-time meteorological telemetry across Nashua, Constanta, Odesa, and Batumi.</p>
+        <a href="practice13.html" class="practice-link">Open Vote &amp; Weather Page →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <h2>Let's Connect</h2>
+    <p style="margin:12px 0 22px; color:#cbd5e1;">Pavan Kumar Borra · Framingham, MA · +1 (508) 239-1402 · pavankumaree28@gmail.com</p>
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+      <a href="project.html" class="btn primary-btn">🚀 Open Nashua Peace Project</a>
+      <a href="https://github.com/Pavankumar-628/NashuaPeaceInitiative" target="_blank" class="btn slate-btn">GitHub Repository</a>
+      <a href="https://www.linkedin.com/in/pavankumar628/" target="_blank" class="btn slate-btn">LinkedIn Profile</a>
+      <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="btn slate-btn">← Back to Class Website</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Pavan Kumar Borra — Nashua Peace Building Initiative. All Rights Reserved.</p>
+    <p style="margin-top:6px;">
+      <a href="project.html">Open Nashua Peace Project</a> &nbsp;|&nbsp;
+      <a href="https://github.com/Pavankumar-628/NashuaPeaceInitiative" target="_blank">GitHub</a> &nbsp;|&nbsp;
+      <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html">← Back to Class Website</a>
+    </p>
+  </footer>
+  <script>
+    const btn = document.getElementById("theme-btn");
+    btn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      btn.textContent = document.body.classList.contains("dark-mode") ? "☀" : "☾";
+    });
+  </script>
+</body>
+</html>

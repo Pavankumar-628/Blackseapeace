@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pavan Kumar Borra | Academic Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Poppins", sans-serif; background: #f7f9fc; color: #1f2937; line-height: 1.7; transition: 0.3s; }
+    .navbar {
+      width: 100%; padding: 16px 6%; display: flex; justify-content: space-between; align-items: center;
+      position: fixed; top: 0; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      z-index: 1000; border-bottom: 1px solid #e5e7eb;
+    }
+    .logo { font-size: 23px; font-weight: 700; color: #0f172a; }
+    .logo span { color: #2563eb; }
+    .navbar ul { display: flex; list-style: none; gap: 18px; align-items: center; }
+    .navbar a { text-decoration: none; color: #374151; font-weight: 500; font-size: 14px; transition: 0.2s; }
+    .navbar a:hover { color: #2563eb; }
+    .nav-project-pill { background: #0d9488; color: #ffffff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600 !important; }
+    .nav-class-pill { background: #1e293b; color: #ffffff !important; padding: 7px 14px; border-radius: 8px; font-weight: 600 !important; }
+    #theme-btn { border: none; background: #eaf0ff; padding: 9px 13px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 8% 80px; background: linear-gradient(135deg, #eff6ff, #ffffff); }
+    .hero-content { width: 100%; max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 60px; align-items: center; }
+    .welcome { color: #2563eb; font-size: 13px; font-weight: 700; letter-spacing: 2px; margin-bottom: 12px; }
+    .hero h1 { font-size: 50px; line-height: 1.2; margin-bottom: 12px; }
+    .hero h1 span { color: #2563eb; }
+    .hero h2 { font-size: 22px; font-weight: 500; color: #4b5563; margin-bottom: 16px; }
+    .hero-description { max-width: 650px; color: #6b7280; margin-bottom: 24px; }
+    .npi-launcher-box {
+      margin: 20px 0 26px; padding: 20px; background: #0f172a; color: #f8fafc;
+      border: 2px solid #0d9488; border-radius: 12px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    }
+    .npi-launcher-box h3 { font-size: 18px; color: #38bdf8; margin-bottom: 8px; }
+    .npi-launcher-box p { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
+    .launcher-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 13.5px; transition: 0.25s; display: inline-block; }
+    .primary-btn { background: #2563eb; color: white; }
+    .teal-btn { background: #0d9488; color: white; }
+    .sky-btn { background: #38bdf8; color: #0f172a; }
+    .gold-btn { background: #facc15; color: #0f172a; }
+    .slate-btn { background: #334155; color: #ffffff; }
+    .secondary-btn { border: 1px solid #2563eb; color: #2563eb; }
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+    .website-url { margin-top: 20px; font-size: 14px; }
+    .website-url a { color: #2563eb; text-decoration: none; font-weight: 600; }
+    .hero-image { display: flex; justify-content: center; align-items: center; }
+    .hero-image img {
+      width: 310px;
+      height: 310px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      border: 10px solid white;
+      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.2);
+    }
+    .section { padding: 90px 8%; }
+    .section-title { text-align: center; margin-bottom: 50px; }
+    .section-title > p:first-child { color: #2563eb; font-weight: 700; letter-spacing: 2px; font-size: 13px; }
+    .section-title h2 { font-size: 36px; margin-top: 8px; }
+    .about-container, .practice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; max-width: 1100px; margin: auto; }
+    .about-card, .skills-card, .practice-card, .course-card, .project-card, .education-card {
+      background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); border: 1px solid #e5e7eb;
+    }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .skills span { background: #eff6ff; color: #2563eb; padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; }
+    .education-section { background: #f1f5f9; }
+    .education-container { max-width: 1000px; margin: auto; display: grid; gap: 20px; }
+    .education-card { display: flex; gap: 22px; align-items: center; }
+    .course-grid, .project-grid { max-width: 1200px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .course-code { display: inline-block; background: #eff6ff; color: #2563eb; padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+    .featured-npi-card { border: 2px solid #0d9488; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); }
+    .practice-section { background: linear-gradient(135deg, #eff6ff, #f8fafc); }
+    .practice-number { color: #2563eb; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .practice-link { color: #2563eb; font-weight: 600; text-decoration: none; display: inline-block; margin-top: 10px; }
+    .contact-section { padding: 80px 20px; text-align: center; background: #0f172a; color: white; }
+    footer { background: #020617; color: #94a3b8; text-align: center; padding: 25px; font-size: 14px; }
+    footer a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    body.dark-mode { background: #0f172a; color: #e5e7eb; }
+    body.dark-mode .navbar { background: #111827; border-color: #374151; }
+    body.dark-mode .navbar a, body.dark-mode .logo { color: #f8fafc; }
+    body.dark-mode .about-card, body.dark-mode .skills-card, body.dark-mode .course-card,
+    body.dark-mode .project-card, body.dark-mode .practice-card, body.dark-mode .education-card {
+      background: #1f2937; color: #e5e7eb; border-color: #374151;
+    }
+    body.dark-mode .hero { background: linear-gradient(135deg, #111827, #0f172a); }
+    body.dark-mode .hero-image img { border-color: #1e293b; }
+    @media (max-width: 900px) {
+      .hero-content, .about-container, .course-grid, .project-grid, .practice-grid { grid-template-columns: 1fr; }
+      .hero-image { order: -1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Pavan Kumar Borra<span>.</span></div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="project.html" class="nav-project-pill">🌐 Nashua Peace Project</a></li>
+        <li><a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="nav-class-pill">← Back to Class</a></li>
+      </ul>
+    </nav>
+    <button id="theme-btn">☾</button>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="welcome">WELCOME TO MY ACADEMIC PORTFOLIO</p>
+        <h1>Hi, I'm <span>Pavan Kumar Borra</span></h1>
+        <h2>Computer Science Graduate Student — Rivier University (Nashua Peace Initiative)</h2>
+
+        <div class="npi-launcher-box">
+          <h3>🌐 Featured Web Application: Nashua Peace Building Initiative</h3>
+          <p>Complete Multi-Page HTML5, CSS3, JavaScript, PHP 8, MySQL Stored Procedures &amp; REST Weather API Platform</p>
+          <div class="launcher-actions">
+            <a href="project.html" class="btn teal-btn">🚀 Open Nashua Peace Project</a>
+            <a href="assets/practice13/test_mysql_connection_PB.php" target="_blank" class="btn sky-btn">🔌 Test MySQL Connection</a>
+            <a href="practice13.html" class="btn gold-btn">🗳️ Vote President, Ratings &amp; Weather API</a>
+            <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="btn slate-btn">← Back to Class Website</a>
+          </div>
+        </div>
+
+        <p class="hero-description">
+          A Computer Science graduate student at Rivier University with interests in full-stack software development, relational databases, PHP/MySQL systems, artificial intelligence, and emerging web technologies.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="project.html" class="btn primary-btn">Launch Project Portal</a>
+          <a href="#practice" class="btn secondary-btn">Black Sea Map, 10, 11 &amp; 13</a>
+        </div>
+
+        <div class="website-url">
+          <strong>GitHub:</strong> <a href="https://github.com/Pavankumar-628/NashuaPeaceInitiative" target="_blank">github.com/Pavankumar-628/NashuaPeaceInitiative</a>
+          &nbsp;|&nbsp; <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html">← Back to Class</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="IMG_20251130_234714.jpg" alt="Pavan Kumar Borra" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='images/pavan.jpg';}else{this.style.display='none';}">
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="section-title"><p>ABOUT ME</p><h2>My Academic &amp; Professional Journey</h2></div>
+    <div class="about-container">
+      <div class="about-card">
+        <h3>Professional Profile</h3>
+        <p>Computer Science graduate student at Rivier University specializing in full-stack web applications, relational database architecture, PHP 8, JavaScript, and AI systems.</p>
+      </div>
+      <div class="skills-card">
+        <h3>Technical Skills</h3>
+        <div class="skills">
+          <span>HTML5 &amp; CSS3</span><span>JavaScript</span><span>PHP 8</span><span>MySQL</span><span>Stored Procedures</span><span>REST APIs</span><span>Java</span><span>Python</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="section education-section">
+    <div class="section-title"><p>EDUCATION</p><h2>Academic Background</h2></div>
+    <div class="education-container">
+      <div class="education-card"><div style="font-size:36px;">🎓</div><div><h3>Master's Degree in Computer Science</h3><h4 style="color:#2563eb;">Rivier University — Nashua, NH</h4><p>Graduate studies in web applications, relational databases, and deep learning.</p></div></div>
+      <div class="education-card"><div style="font-size:36px;">🎓</div><div><h3>Bachelor's Degree in Engineering</h3><h4 style="color:#2563eb;">Lakireddy Balireddy College of Engineering</h4><p>Undergraduate foundation in engineering and computer science.</p></div></div>
+    </div>
+  </section>
+
+  <section id="courses" class="section">
+    <div class="section-title"><p>MY COURSES</p><h2>Academic Courses at Rivier University</h2></div>
+    <div class="course-grid">
+      <div class="course-card"><div class="course-code">Nashua Peace Initiative</div><h3>CS Web Applications</h3><p>Fall 2026 | Instructor: Dr. Mihaela Malita</p><a href="project.html" class="practice-link">Open Project →</a></div>
+      <div class="course-card"><div class="course-code">COMP-560</div><h3>Python Programming</h3><p>Fall 2026 | In Progress</p></div>
+      <div class="course-card"><div class="course-code">COMP-671</div><h3>Deep Learning</h3><p>Fall 2026 | In Progress</p></div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="section-title"><p>PROJECTS</p><h2>Academic &amp; Technical Projects</h2></div>
+    <div class="project-grid">
+      <div class="project-card featured-npi-card">
+        <div><div style="font-size:36px;">🌐</div><h3>Nashua Peace Building Initiative</h3><p>Full multi-page web platform with 14 modules including Black Sea Map Dictionary/Geo-Explorer, Grants &amp; Delegates PHP/SQL Schemas, Fleet &amp; Cipher Coding-Club, and Vote &amp; Weather MySQL Stored Procedures, Voting, Ratings &amp; Weather API.</p></div>
+        <a href="project.html" class="btn teal-btn" style="text-align:center; margin-top:12px;">Open Project Pages →</a>
+      </div>
+      <div class="project-card"><div><div style="font-size:36px;">🏥</div><h3>Hospital Database Management System</h3><p>Normalized SQL Server relational schema, stored procedures, and transaction management.</p></div></div>
+      <div class="project-card"><div><div style="font-size:36px;">🧠</div><h3>Deep Learning Research</h3><p>Neural networks, computer vision, and machine learning models in Python.</p></div></div>
+    </div>
+  </section>
+
+  <section id="practice" class="section practice-section">
+    <div class="section-title"><p>PRACTICE &amp; HOMEWORK</p><h2>Nashua Peace Initiative Weekly Modules</h2></div>
+    <div class="practice-grid">
+      <div class="practice-card"><div class="practice-number">Black Sea Map</div><h3>JS Associative Dictionaries, Black Sea Geo-Explorer &amp; Quiz</h3><p>Interactive bankList, orderList, employersList lookup engines, 6-nation Black Sea Explorer, and 6-question quiz.</p><a href="documents.html" class="practice-link">Open Black Sea Map Page →</a></div>
+      <div class="practice-card"><div class="practice-number">Grants &amp; Delegates</div><h3>6 PHP &amp; MySQL Relational Database Programs</h3><p>Downloadable &amp; runnable PeaceDelegates, PeaceGrantCalculator, and WorkshopAvailability PHP &amp; SQL scripts.</p><a href="class-work.html" class="practice-link">Open Grants &amp; Delegates Page →</a></div>
+      <div class="practice-card"><div class="practice-number">Fleet &amp; Cipher</div><h3>Lesson 2 PHP Coding-Club, Diplomatic Cipher &amp; Fleet Audit</h3><p>Interactive coding-club member roster, CSV export, SHA-256/Caesar cipher, and vessel audit.</p><a href="practice11.html" class="practice-link">Open Fleet &amp; Cipher Page →</a></div>
+      <div class="practice-card"><div class="practice-number">Weekly Vote &amp; Weather</div><h3>MySQL Stored Procedures, Vote President, 5-Star Ratings &amp; Weather API</h3><p>5-table schema, 4 stored procedures, Test MySQL Connection, and Open-Meteo REST API.</p><a href="practice13.html" class="practice-link">Open Vote &amp; Weather Page →</a></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <h2>Let's Connect</h2>
+    <p style="margin:12px 0 20px; color:#cbd5e1;">Developed by Pavan Kumar Borra — Rivier University Nashua Peace Initiative</p>
+    <a href="project.html" class="btn teal-btn">Open Nashua Peace Initiative</a> &nbsp;
+    <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="btn slate-btn">← Back to Class</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Pavan Kumar Borra — Nashua Peace Initiative | Nashua–Black Sea Peace Initiative. All Rights Reserved.</p>
+    <p style="margin-top:6px;"><a href="project.html">Open Nashua Peace Project</a> &nbsp;|&nbsp; <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html">Nashua–Black Sea Regional Initiative</a></p>
+  </footer>
+  <script>
+    const btn = document.getElementById("theme-btn");
+    btn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      btn.textContent = document.body.classList.contains("dark-mode") ? "☀" : "☾";
+    });
+  </script>
+</body>
+</html>

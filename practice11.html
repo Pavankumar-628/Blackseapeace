@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fleet, Youth Fellowships &amp; Diplomatic Dispatch | Nashua Peace Building Initiative</title>
+    <link rel="stylesheet" href="css/npi-style.css">
+    <style>
+        .cipher-box {
+            background: #0f172a;
+            color: #5eead4;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            word-break: break-word;
+            margin-top: 10px;
+            border-left: 4px solid #0d9488;
+        }
+    </style>
+</head>
+<body>
+    <header class="npi-header">
+        <div class="header-top">
+            <a href="project.html" class="brand">
+                <span class="brand-badge">NPI</span>
+                <div>
+                    <span class="brand-title">Nashua Peace Building Initiative</span>
+                    <span class="brand-sub">Transatlantic Civic Diplomacy &amp; Black Sea Regional Coordination</span>
+                </div>
+            </a>
+            <div class="header-external-links">
+                <a href="index.html" class="ext-btn ext-portfolio">← Back to Portfolio</a>
+                <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="ext-btn ext-class">← Back to Class Website</a>
+            </div>
+        </div>
+        <nav class="nav-tabs-wrap" aria-label="Project Pages">
+            <div class="nav-tabs">
+                <a href="project.html" class="nav-link">🏠 Home</a>
+                <a href="region.html" class="nav-link">🌍 Region</a>
+                <a href="peacebuilding.html" class="nav-link">🕊️ Peacebuilding</a>
+                <a href="partnerships.html" class="nav-link">🤝 Partnerships</a>
+                <a href="organization.html" class="nav-link">🏛️ Organization</a>
+                <a href="ngo-registration.html" class="nav-link">📋 NGO Reg</a>
+                <a href="documents.html" class="nav-link highlight-link">🗺️ Black Sea Map</a>
+                <a href="class-work.html" class="nav-link highlight-link">💰 Grants &amp; Staff</a>
+                
+                <a href="practice11.html" class="nav-link highlight-link active">⚓ Fleet &amp; Cipher</a>
+                <a href="practice13.html" class="nav-link highlight-link">🗳️ Vote &amp; Weather</a>
+                <a href="get-involved.html" class="nav-link">🙋 Get Involved</a>
+                <a href="about.html" class="nav-link">ℹ️ About</a>
+                <a href="feedback.html" class="nav-link">💬 Feedback</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="hero-banner full-col">
+            <div>
+                <span class="eyebrow">Maritime Safety, Youth Civic Tech &amp; Diplomatic Dispatch</span>
+                <h1>Black Sea Humanitarian Fleet Audit, Youth Fellowships &amp; Secure Dispatch</h1>
+                <p style="margin-bottom:0;">Monitoring civilian grain and humanitarian vessels across Black Sea ports, coordinating transatlantic youth peace fellowships, and encoding diplomatic field dispatches.</p>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+            <!-- HUMANITARIAN MARITIME FLEET AUDIT -->
+            <div class="card">
+                <span class="badge">Maritime Corridor Telemetry</span>
+                <h3 style="margin-top:8px;">⚓ Black Sea Humanitarian &amp; Grain Corridor Vessels</h3>
+                <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">Track verified civilian cargo and environmental survey vessels operating between Constanța, Odesa, Varna, and Batumi.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Vessel</th>
+                            <th>Route Corridor</th>
+                            <th>Cargo / Mission</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>MV Danubia Star</strong></td><td>Odesa → Constanța</td><td>18,400 MT Wheat Grain</td><td><span class="badge">Cleared</span></td></tr>
+                        <tr><td><strong>RV Pontus Explorer</strong></td><td>Varna → Batumi</td><td>Coastal Water Telemetry</td><td><span class="badge">Active Survey</span></td></tr>
+                        <tr><td><strong>MV Nashua Goodwill</strong></td><td>Constanța → Chornomorsk</td><td>Medical &amp; Shelter Aid</td><td><span class="badge">In Transit</span></td></tr>
+                        <tr><td><strong>MV Bosporus Spirit</strong></td><td>Istanbul → Odesa</td><td>Humanitarian Food Relief</td><td><span class="badge">Port Inspection</span></td></tr>
+                    </tbody>
+                </table>
+                <div class="bar-btns" style="margin-top:14px;">
+                    <a href="assets/practice11/blacksea_fleet_audit_PB.php" target="_blank" class="btn btn-teal btn-sm">Open Live Fleet Audit Report</a>
+                </div>
+            </div>
+
+            <!-- DIPLOMATIC DISPATCH ENCODER -->
+            <div class="card">
+                <span class="badge">Field Dispatch Integrity</span>
+                <h3 style="margin-top:8px;">🔐 Diplomatic Field Dispatch Encoder</h3>
+                <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">Encode or verify regional port safety advisories and humanitarian convoy notices before transmission.</p>
+                <div class="form-group">
+                    <label for="dispatchPlainInput">Diplomatic Advisory Message</label>
+                    <input id="dispatchPlainInput" name="dispatchPlainInput" class="input" value="CONVOY NPI-04 CLEARED FOR CONSTANTA PORT CORRIDOR" oninput="runDispatchCipher()">
+                </div>
+                <div class="form-group">
+                    <label for="cipherShiftSelect">Dispatch Rotation Key</label>
+                    <select id="cipherShiftSelect" name="cipherShiftSelect" onchange="runDispatchCipher()">
+                        <option value="5">Key +5 (Standard Liaison Channel)</option>
+                        <option value="13">Key +13 (ROT13 Mutual Verification)</option>
+                        <option value="7">Key +7 (Maritime Port Advisory)</option>
+                    </select>
+                </div>
+                <div id="cipherOutputBox" class="cipher-box"></div>
+                <div class="bar-btns" style="margin-top:14px;">
+                    <a href="assets/practice11/diplomatic_cipher_PB.php" target="_blank" class="btn btn-sky btn-sm">Open Server Dispatch Console</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- NASHUA - BLACK SEA YOUTH CIVIC FELLOWSHIP -->
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <div>
+                    <span class="badge">Youth Civic Innovation</span>
+                    <h3 style="margin-top:6px;">🤝 Nashua–Black Sea Youth Civic Tech &amp; Dialogue Fellows</h3>
+                    <p style="font-size:13.5px; color:var(--muted);">Student fellows building open-source mapping, multilingual aid directories, and community dialogue guides.</p>
+                </div>
+                <a href="assets/practice11/coding_club_PB.php" target="_blank" class="btn btn-teal btn-sm">Open Fellowship Portal</a>
+            </div>
+            <div class="grid-3">
+                <div style="padding:14px; background:#f8fafc; border:1px solid var(--border); border-radius:10px;">
+                    <strong>Public Education Guides</strong>
+                    <p style="font-size:13px; color:var(--muted); margin:6px 0 0;">Short multilingual guides explaining how Black Sea maritime corridors affect food security and coastal livelihoods.</p>
+                </div>
+                <div style="padding:14px; background:#f8fafc; border:1px solid var(--border); border-radius:10px;">
+                    <strong>Displaced Family Resource Hub</strong>
+                    <p style="font-size:13px; color:var(--muted); margin:6px 0 0;">Community-verified directories connecting displaced families in Romania and New Hampshire with local support services.</p>
+                </div>
+                <div style="padding:14px; background:#f8fafc; border:1px solid var(--border); border-radius:10px;">
+                    <strong>Coastal Environmental Data</strong>
+                    <p style="font-size:13px; color:var(--muted); margin:6px 0 0;">Collaborative telemetry sharing between Nashua researchers and Black Sea littoral partner universities.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="npi-footer">
+        <p><strong>Notice:</strong> Supporting transatlantic civic dialogue, humanitarian logistics, and community peacebuilding across Nashua, NH and the Black Sea region.</p>
+        <p style="margin:6px 0;">Nashua Peace Building Initiative &bull; Maritime &amp; Youth Fellowship Division</p>
+        <p style="color:#ffffff; margin-bottom:8px;">&copy; 2026 <strong>Pavan Kumar Borra</strong> — Nashua Peace Building Initiative. All Rights Reserved.</p>
+        <p>
+            <a href="index.html">← Back to Portfolio</a> &nbsp;|&nbsp;
+            <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html">Nashua–Black Sea Regional Initiative</a>
+        </p>
+    </footer>
+
+    <script src="js/npi-app.js"></script>
+    <script>
+            // @ts-nocheck
+            function runDispatchCipher() {
+              const text = document.getElementById('dispatchPlainInput').value || '';
+              const shift = parseInt(document.getElementById('cipherShiftSelect').value, 10) || 5;
+              const encoded = text.replace(/[A-Za-z]/g, (ch) => {
+                const base = ch <= 'Z' ? 65 : 97;
+                return String.fromCharCode(((ch.charCodeAt(0) - base + shift) % 26) + base);
+              });
+              document.getElementById('cipherOutputBox').textContent = `ENCODED DISPATCH [KEY +${shift}]: ${encoded}`;
+            }
+            runDispatchCipher();
+    </script>
+</body>
+</html>

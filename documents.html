@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Sea Map &amp; Directory | Nashua Peace Building Initiative</title>
+    <link rel="stylesheet" href="css/npi-style.css">
+    <!-- Leaflet Interactive Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <style>
+        .map-frame-wrap {
+            margin-top: 14px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #0d9488;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+            background: #0f172a;
+        }
+
+        .map-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #0f172a;
+            color: #f8fafc;
+            border-bottom: 1px solid #334155;
+            font-size: 13px;
+        }
+
+        #blackSeaInteractiveMap {
+            width: 100%;
+            height: 360px;
+            z-index: 1;
+        }
+
+        .search-status-note {
+            font-size: 12.5px;
+            color: #0f766e;
+            font-weight: 600;
+            margin-top: 6px;
+            min-height: 18px;
+        }
+
+        .dict-brand-spotlight {
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid #0d9488;
+        }
+
+        .dict-brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .dict-brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .dict-directory-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .dict-mini-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+        }
+
+            .dict-mini-card:hover {
+                border-color: #0d9488;
+                background: #f0fdfa;
+            }
+
+            .dict-mini-card.active-mini {
+                border: 2px solid #0d9488;
+                background: #f0fdfa;
+            }
+
+        .dict-mini-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #fff;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 650px) {
+            .dict-directory-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="npi-header">
+        <div class="header-top">
+            <a href="project.html" class="brand">
+                <span class="brand-badge">NPI</span>
+                <div>
+                    <span class="brand-title">Nashua Peace Building Initiative</span>
+                    <span class="brand-sub">Transatlantic Civic Diplomacy &amp; Black Sea Regional Coordination</span>
+                </div>
+            </a>
+            <div class="header-external-links">
+                <a href="index.html" class="ext-btn ext-portfolio">← Back to Portfolio</a>
+                <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="ext-btn ext-class">← Back to Class Website</a>
+            </div>
+        </div>
+        <nav class="nav-tabs-wrap" aria-label="Project Pages">
+            <div class="nav-tabs">
+                <a href="project.html" class="nav-link">🏠 Home</a>
+                <a href="region.html" class="nav-link">🌍 Region</a>
+                <a href="peacebuilding.html" class="nav-link">🕊️ Peacebuilding</a>
+                <a href="partnerships.html" class="nav-link">🤝 Partnerships</a>
+                <a href="organization.html" class="nav-link">🏛️ Organization</a>
+                <a href="ngo-registration.html" class="nav-link">📋 NGO Reg</a>
+                <a href="documents.html" class="nav-link highlight-link active">🗺️ Black Sea Map</a>
+                <a href="class-work.html" class="nav-link highlight-link">💰 Grants &amp; Staff</a>
+                
+                <a href="practice11.html" class="nav-link highlight-link">⚓ Fleet &amp; Cipher</a>
+                <a href="practice13.html" class="nav-link highlight-link">🗳️ Vote &amp; Weather</a>
+                <a href="get-involved.html" class="nav-link">🙋 Get Involved</a>
+                <a href="about.html" class="nav-link">ℹ️ About</a>
+                <a href="feedback.html" class="nav-link">💬 Feedback</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="hero-banner full-col">
+            <div>
+                <span class="eyebrow">Black Sea Map &amp; Partner Directory</span>
+                <h1>Regional Operations &amp; Black Sea Littoral Map</h1>
+                <p style="margin-bottom:0;">Explore verified escrow banks, humanitarian supply shipments, coalition universities, and interactive Black Sea port coordinates supporting Nashua–Black Sea peacebuilding initiatives.</p>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+            <!-- INSTITUTIONAL PARTNER & ESCROW DIRECTORY -->
+            <div class="card">
+                <div>
+                    <span class="badge">Verified Partner Registry</span>
+                    <h3 style="margin-top:8px;">Escrow Banks, Aid Shipments &amp; Coalition Directory</h3>
+                    <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">Select a directory category and look up any institutional code to inspect escrow accounts, humanitarian aid deliveries, or partner universities.</p>
+                    <div class="bar-btns" style="margin-bottom:14px;">
+                        <button id="btnDictBank" class="btn btn-teal btn-sm" onclick="selectDictType('bankList')">🏦 Grant Escrow Banks</button>
+                        <button id="btnDictOrder" class="btn btn-outline btn-sm" onclick="selectDictType('orderList')">📦 Aid Shipments</button>
+                        <button id="btnDictEmp" class="btn btn-outline btn-sm" onclick="selectDictType('employersList')">🏛️ Coalition Partners</button>
+                    </div>
+                    <div class="form-group">
+                        <label for="dictKeyInput">Available Partner Codes: <span id="availKeysLabel" style="color:var(--teal);">BofA, TD, Citizens, FirstNH</span></label>
+                        <div style="display:flex; gap:8px;">
+                            <input id="dictKeyInput" name="dictKeyInput" class="input" value="BofA" placeholder="Enter partner code (e.g., BofA, ORD-201, Rivier)...">
+                            <button class="btn btn-teal" onclick="lookupP9Dict()">Search Registry</button>
+                        </div>
+                    </div>
+                    <div id="dictKeyChips" class="bar-btns" style="margin-bottom:12px;"></div>
+
+                    <!-- ACTIVE RECORD BRANDED SPOTLIGHT -->
+                    <div id="dictResultBox"></div>
+
+                    <!-- ALL ENTRIES VISUAL BRAND DIRECTORY -->
+                    <div style="margin-top:14px;">
+                        <strong id="dictDirHeading" style="font-size:13px; color:var(--navy);">All Regional Bank Partners (Click any bank card to inspect):</strong>
+                        <div id="dictDirectoryGrid" class="dict-directory-list"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top:14px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+                    <small style="color:var(--muted);">Nashua Peace Building Initiative &bull; Institutional Registry</small>
+                    <small style="color:#0d9488; font-weight:700;">4 Verified Records Loaded</small>
+                </div>
+            </div>
+
+            <!-- BLACK SEA LITTORAL COUNTRY EXPLORER (EMBEDDED LIVE INTERACTIVE MAP + SEARCH) -->
+            <div class="card">
+                <div>
+                    <span class="badge">Embedded Cartographic Explorer</span>
+                    <h3 style="margin-top:8px;">Black Sea Littoral Country &amp; Port Explorer</h3>
+                    <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">Select a Black Sea partner country or search any port, city, or hub (e.g., <em>Constanța, Odesa, Batumi, Nashua, Istanbul</em>) to inspect coordinates on the live map.</p>
+
+                    <!-- LIVE LOCATION SEARCH BAR -->
+                    <div class="form-group" style="margin-bottom:10px;">
+                        <label for="mapSearchInput" style="font-size:12.5px;">Search Port, City, or Regional Hub</label>
+                        <div style="display:flex; gap:8px;">
+                            <input id="mapSearchInput" name="mapSearchInput" class="input" placeholder="Search city, port, capital, or address (e.g., Constanta, Nashua NH, Odesa)..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchMapLocation();}">
+                            <button class="btn btn-teal" onclick="searchMapLocation()">🔍 Search Location</button>
+                        </div>
+                        <div id="mapSearchStatus" class="search-status-note"></div>
+                    </div>
+
+                    <div id="countryBtns" class="bar-btns" style="margin-bottom:14px;"></div>
+                    <div id="countryDetailCard" style="padding:16px; background:#0f172a; color:#f8fafc; border-radius:12px;"></div>
+
+                    <!-- EMBEDDED LIVE MAP VIEWPORT -->
+                    <div class="map-frame-wrap">
+                        <div class="map-toolbar">
+                            <span>📍 <strong id="activePinBanner">Romania — Port of Constanța (44.1733° N, 28.6383° E)</strong></span>
+                            <div class="bar-btns">
+                                <button id="btnStreetView" class="btn btn-teal btn-sm" onclick="setMapLayer('street')">🗺️ Street Map</button>
+                                <button id="btnSatView" class="btn btn-slate btn-sm" onclick="setMapLayer('satellite')">🛰️ Satellite / Port View</button>
+                                <button class="btn btn-sky btn-sm" onclick="zoomToPortStreetLevel()">🔍 Zoom Street Level</button>
+                            </div>
+                        </div>
+                        <div id="blackSeaInteractiveMap"></div>
+                    </div>
+                </div>
+                <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+                    <small style="color:var(--muted);">Interactive port search &amp; pin-drop map</small>
+                    <small style="color:var(--muted);">© Esri &amp; OpenStreetMap contributors</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLACK SEA DIPLOMATIC & MARITIME BRIEFING -->
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <div>
+                    <span class="badge">Delegate Briefing</span>
+                    <h3 style="margin-top:6px;">Black Sea Diplomatic &amp; Maritime Briefing</h3>
+                    <p style="font-size:13.5px; color:var(--muted);">Review key treaties, littoral capitals, and strategic port corridors across the Black Sea region.</p>
+                </div>
+                <div class="kpi-card" style="padding:10px 18px;"><span>Briefing Score</span><strong id="quizScoreText">0 / 6</strong></div>
+            </div>
+            <div id="quizContainer"></div>
+        </div>
+
+    </main>
+
+    <footer class="npi-footer">
+        <p><strong>Notice:</strong> This platform supports regional peacebuilding, civic diplomacy, and humanitarian coordination for the Nashua–Black Sea Peace Building Initiative.</p>
+        <p style="margin:6px 0;">Nashua, New Hampshire &bull; Black Sea Littoral Partners</p>
+        <p style="color:#ffffff; margin-bottom:8px;">&copy; 2026 <strong>Pavan Kumar Borra</strong> — Nashua Peace Building Initiative. All Rights Reserved.</p>
+        <p>
+            <a href="index.html">← Back to Portfolio</a> &nbsp;|&nbsp;
+            <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html">Nashua–Black Sea Regional Initiative</a>
+        </p>
+    </footer>
+
+    <!-- Leaflet Interactive Map JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="js/npi-app.js"></script>
+    <script>
+            // @ts-nocheck
+            const P9_DICTS = {
+                  bankList: {
+                    "BofA": {
+                      icon: "🏦", color: "#dc2626", shortBrand: "Bank of America",
+                      brief: "Primary U.S. institutional escrow & international grant disbursement account.",
+                      title: "Bank of America — Nashua Financial Center", routing: "011000138", status: "Active Escrow Partner", balance: "$84,500.00"
+                    },
+                    "TD": {
+                      icon: "💚", color: "#15803d", shortBrand: "TD Bank",
+                      brief: "Cross-border SWIFT wire hub supporting European & Black Sea partner transfers.",
+                      title: "TD Bank — Main Street Nashua Branch", routing: "011200365", status: "Cross-Border Wire Enabled", balance: "$42,150.00"
+                    },
+                    "Citizens": {
+                      icon: "🏛️", color: "#0f766e", shortBrand: "Citizens Bank",
+                      brief: "Regional Southern New Hampshire treasury reserve for youth peace symposiums.",
+                      title: "Citizens Bank — Southern NH Regional Hub", routing: "011500120", status: "Verified Grant Account", balance: "$31,800.00"
+                    },
+                    "FirstNH": {
+                      icon: "🛡️", color: "#1d4ed8", shortBrand: "First NH Credit Union",
+                      brief: "Local civic micro-grant & community mediation workshop operating fund.",
+                      title: "First New Hampshire Civic Credit Union", routing: "211489112", status: "Community Micro-Grants", balance: "$19,400.00"
+                    }
+                  },
+                  orderList: {
+                    "ORD-201": {
+                      icon: "📡", color: "#0284c7", shortBrand: "AIS Maritime Receivers",
+                      brief: "Coastal vessel tracking hardware deployed at Port of Constanța, Romania.",
+                      item: "Satellite Maritime AIS Receivers (Constanta)", qty: 4, total: "$6,400.00", status: "Delivered"
+                    },
+                    "ORD-202": {
+                      icon: "📘", color: "#0d9488", shortBrand: "Mediation Workbooks",
+                      brief: "Trilingual (RO/UA/EN) conflict-resolution guides for youth workshops.",
+                      item: "Bilingual Mediation Workbooks (RO/UA/EN)", qty: 250, total: "$3,125.00", status: "In Transit"
+                    },
+                    "ORD-203": {
+                      icon: "🎙️", color: "#7c3aed", shortBrand: "Symposium AV Kits",
+                      brief: "Hybrid teleconferencing & translation gear for Nashua peace dialogues.",
+                      item: "Transatlantic Symposium Audio-Visual Kits", qty: 2, total: "$4,890.00", status: "Approved"
+                    },
+                    "ORD-204": {
+                      icon: "🌊", color: "#0369a1", shortBrand: "Water Quality Sensors",
+                      brief: "Black Sea marine telemetry buoys for Batumi environmental researchers.",
+                      item: "Coastal Water Quality Sensors (Batumi)", qty: 6, total: "$7,200.00", status: "Pending Customs"
+                    }
+                  },
+                  employersList: {
+                    "Rivier": {
+                      icon: "🎓", color: "#1e3a8a", shortBrand: "Rivier University",
+                      brief: "Host academic institution in Nashua, NH coordinating civic peace technology.",
+                      org: "Rivier University Civic Tech Hub", city: "Nashua, NH", fellows: 12, domain: "Peace Research & Civic Systems"
+                    },
+                    "Ovidius": {
+                      icon: "⚓", color: "#0d9488", shortBrand: "Ovidius University",
+                      brief: "Romanian Black Sea academic partner coordinating maritime youth exchanges.",
+                      org: "Ovidius University of Constanta", city: "Constanta, Romania", fellows: 9, domain: "Maritime History & Youth Diplomacy"
+                    },
+                    "NashuaCivic": {
+                      icon: "🤝", color: "#b45309", shortBrand: "Nashua Mediation Council",
+                      brief: "Municipal conflict-resolution partner hosting local community clinics.",
+                      org: "Greater Nashua Mediation Council", city: "Nashua, NH", fellows: 6, domain: "Community Conflict Resolution"
+                    },
+                    "BSU": {
+                      icon: "🌍", color: "#0f766e", shortBrand: "Batumi State University",
+                      brief: "Georgian Black Sea research partner monitoring coastal climate resilience.",
+                      org: "Batumi Shota Rustaveli State University", city: "Batumi, Georgia", fellows: 7, domain: "Black Sea Environmental Monitoring"
+                    }
+                  }
+            };
+            let activeDict = 'bankList';
+
+            function selectDictType(type) {
+                  activeDict = type;
+                  document.getElementById('btnDictBank').className = type === 'bankList' ? 'btn btn-teal btn-sm' : 'btn btn-outline btn-sm';
+                  document.getElementById('btnDictOrder').className = type === 'orderList' ? 'btn btn-teal btn-sm' : 'btn btn-outline btn-sm';
+                  document.getElementById('btnDictEmp').className = type === 'employersList' ? 'btn btn-teal btn-sm' : 'btn btn-outline btn-sm';
+                  const headings = {
+                    bankList: 'All Regional Bank Partners (Click any bank card to inspect):',
+                    orderList: 'All Humanitarian Aid Shipments (Click any shipment card to inspect):',
+                    employersList: 'All Coalition & Academic Partners (Click any partner card to inspect):'
+                  };
+                  document.getElementById('dictDirHeading').textContent = headings[type];
+                  const keys = Object.keys(P9_DICTS[type]);
+                  document.getElementById('availKeysLabel').textContent = keys.join(', ');
+                  document.getElementById('dictKeyInput').value = keys[0];
+                  document.getElementById('dictKeyChips').innerHTML = keys.map(k => `<button class="btn btn-outline btn-sm" onclick="document.getElementById('dictKeyInput').value='${k}'; lookupP9Dict();">${k}</button>`).join('');
+                  lookupP9Dict();
+            }
+
+            function lookupP9Dict() {
+                  const key = document.getElementById('dictKeyInput').value.trim();
+                  const dataset = P9_DICTS[activeDict];
+                  const rec = dataset[key];
+                  const box = document.getElementById('dictResultBox');
+
+                  document.getElementById('dictDirectoryGrid').innerHTML = Object.entries(dataset).map(([k, item]) => `
+                    <div class="dict-mini-card ${k === key ? 'active-mini' : ''}" onclick="document.getElementById('dictKeyInput').value='${k}'; lookupP9Dict();">
+                      <div class="dict-mini-badge" style="background:${item.color};">${item.icon}</div>
+                      <div>
+                        <div style="font-weight:700; font-size:12.5px; color:#0f172a;">${item.shortBrand} <span style="color:#0d9488;">[${k}]</span></div>
+                        <div style="font-size:11.5px; color:#475569; line-height:1.35; margin-top:2px;">${item.brief}</div>
+                      </div>
+                    </div>
+                  `).join('');
+
+                  if (!rec) {
+                    box.innerHTML = `<div class="dict-brand-spotlight"><span style="color:#fca5a5; font-weight:bold;">Partner code "${key}" not found in this registry category.</span></div>`;
+                    return;
+                  }
+
+                  const metaFields = Object.entries(rec)
+                    .filter(([k]) => !['icon', 'color', 'shortBrand', 'brief'].includes(k))
+                    .map(([k, v]) => `<div style="background:rgba(255,255,255,0.07); padding:6px 10px; border-radius:6px; font-size:12.5px;"><span style="color:#99f6e4; text-transform:capitalize;">${k}:</span> <strong>${v}</strong></div>`)
+                    .join('');
+
+                  box.innerHTML = `
+                    <div class="dict-brand-spotlight">
+                      <div class="dict-brand-header">
+                        <div class="dict-brand-logo" style="background:${rec.color};">${rec.icon}</div>
+                        <div>
+                          <h4 style="color:#38bdf8; margin:4px 0 2px; font-size:16px;">${rec.shortBrand}</h4>
+                          <p style="font-size:12.5px; color:#cbd5e1; margin:0;">${rec.brief}</p>
+                        </div>
+                      </div>
+                      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+                        ${metaFields}
+                      </div>
+                    </div>
+                  `;
+            }
+
+            const BLACK_SEA_COUNTRIES = [
+                  { code: "RO", name: "Romania", capital: "Bucharest", coast: "225 km", ports: "Constanța", coords: "44.1733° N, 28.6383° E", lat: 44.1733, lon: 28.6383, portLabel: "Port of Constanța, Romania", insight: "Home to the Danube Delta and Constanța, the largest European port on the Black Sea." },
+                  { code: "BG", name: "Bulgaria", capital: "Sofia", coast: "354 km", ports: "Varna, Burgas", coords: "43.2141° N, 27.9147° E", lat: 43.2141, lon: 27.9147, portLabel: "Port of Varna, Bulgaria", insight: "Anchors western Black Sea maritime trade corridors and coastal environmental initiatives." },
+                  { code: "GE", name: "Georgia", capital: "Tbilisi", coast: "310 km", ports: "Batumi, Poti", coords: "41.6461° N, 41.6405° E", lat: 41.6461, lon: 41.6405, portLabel: "Port of Batumi, Georgia", insight: "Strategic Caucasus gateway linking Black Sea ports with Eurasian transit corridors." },
+                  { code: "RU", name: "Russia", capital: "Moscow", coast: "800 km", ports: "Novorossiysk, Sochi", coords: "44.7239° N, 37.7690° E", lat: 44.7239, lon: 37.7690, portLabel: "Port of Novorossiysk", insight: "Occupies the northeastern Black Sea littoral shoreline." },
+                  { code: "TR", name: "Türkiye", capital: "Ankara", coast: "1,329 km", ports: "Istanbul, Samsun, Trabzon", coords: "41.0082° N, 28.9784° E", lat: 41.0082, lon: 28.9784, portLabel: "Bosporus & Port of Istanbul, Türkiye", insight: "Controls the Bosporus and Dardanelles straits under the 1936 Montreux Convention." },
+                  { code: "UA", name: "Ukraine", capital: "Kyiv", coast: "2,782 km", ports: "Odesa, Chornomorsk, Pivdennyi", coords: "46.4825° N, 30.7233° E", lat: 46.4825, lon: 30.7233, portLabel: "Port of Odesa, Ukraine", insight: "Major agricultural export hub along the northwestern Black Sea grain corridor." }
+            ];
+
+            let mapInstance = null;
+            let streetLayer = null;
+            let satelliteLayer = null;
+            let countryMarkers = [];
+            let customSearchMarker = null;
+            let activeLat = 44.1733;
+            let activeLon = 28.6383;
+
+            function initBlackSeaMap() {
+                  mapInstance = L.map('blackSeaInteractiveMap').setView([44.1733, 28.6383], 8);
+
+                  streetLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+                    maxZoom: 19,
+                    attribution: 'Tiles &copy; Esri'
+                  });
+
+                  satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                    maxZoom: 19,
+                    attribution: 'Tiles &copy; Esri'
+                  });
+
+                  streetLayer.addTo(mapInstance);
+
+                  BLACK_SEA_COUNTRIES.forEach((c, idx) => {
+                    const marker = L.marker([c.lat, c.lon]).addTo(mapInstance);
+                    marker.bindPopup(`<strong>${c.name} (${c.code})</strong><br>${c.portLabel}<br>Capital: ${c.capital}`);
+                    marker.on('click', () => selectCountry(idx, false));
+                    countryMarkers.push(marker);
+                  });
+            }
+
+            function setMapLayer(mode) {
+                  if (!mapInstance) return;
+                  if (mode === 'satellite') {
+                    mapInstance.removeLayer(streetLayer);
+                    satelliteLayer.addTo(mapInstance);
+                    document.getElementById('btnSatView').className = 'btn btn-teal btn-sm';
+                    document.getElementById('btnStreetView').className = 'btn btn-slate btn-sm';
+                  } else {
+                    mapInstance.removeLayer(satelliteLayer);
+                    streetLayer.addTo(mapInstance);
+                    document.getElementById('btnStreetView').className = 'btn btn-teal btn-sm';
+                    document.getElementById('btnSatView').className = 'btn btn-slate btn-sm';
+                  }
+            }
+
+            function zoomToPortStreetLevel() {
+                  if (mapInstance) {
+                    mapInstance.flyTo([activeLat, activeLon], 15, { duration: 1.2 });
+                  }
+            }
+
+            async function searchMapLocation() {
+                  const rawQuery = document.getElementById('mapSearchInput').value.trim();
+                  const statusEl = document.getElementById('mapSearchStatus');
+                  if (!rawQuery) {
+                    statusEl.textContent = 'Please enter a city, port, country, or address to search.';
+                    return;
+                  }
+
+                  const qLower = rawQuery.toLowerCase();
+                  const presetIdx = BLACK_SEA_COUNTRIES.findIndex(c =>
+                    c.name.toLowerCase().includes(qLower) ||
+                    c.capital.toLowerCase().includes(qLower) ||
+                    c.ports.toLowerCase().includes(qLower)
+                  );
+                  if (presetIdx !== -1) {
+                    selectCountry(presetIdx, true);
+                    statusEl.textContent = `✓ Matched preset Black Sea hub: ${BLACK_SEA_COUNTRIES[presetIdx].name} (${BLACK_SEA_COUNTRIES[presetIdx].portLabel})`;
+                    return;
+                  }
+
+                  statusEl.textContent = `Searching coordinates for "${rawQuery}"...`;
+                  try {
+                    const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(rawQuery)}`);
+                    const results = await res.json();
+                    if (!results || results.length === 0) {
+                      statusEl.textContent = `No map location found for "${rawQuery}". Try another city or port name.`;
+                      return;
+                    }
+                    const place = results[0];
+                    const lat = parseFloat(place.lat);
+                    const lon = parseFloat(place.lon);
+                    activeLat = lat;
+                    activeLon = lon;
+
+                    document.getElementById('countryBtns').innerHTML = BLACK_SEA_COUNTRIES.map((item, i) =>
+                      `<button class="btn btn-outline btn-sm" onclick="selectCountry(${i})">${item.name}</button>`
+                    ).join('');
+
+                    const shortName = place.display_name.split(',').slice(0, 3).join(', ');
+                    document.getElementById('countryDetailCard').innerHTML = `
+                      <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h3 style="color:#38bdf8; margin:0;">${shortName}</h3>
+                        <span class="badge">SEARCH PIN</span>
+                      </div>
+                      <ul style="margin:10px 0 10px 18px; font-size:13.5px; color:#e2e8f0;">
+                        <li><strong>Full Location:</strong> ${place.display_name}</li>
+                        <li><strong>Geographic Coordinates:</strong> ${lat.toFixed(4)}° N, ${lon.toFixed(4)}° E</li>
+                        <li><strong>Place Type:</strong> ${place.type} (${place.class})</li>
+                      </ul>
+                      <p style="font-size:13px; color:#99f6e4;"><strong>Tip:</strong> Use <em>Zoom Street Level</em> or <em>Satellite / Port View</em> below to inspect street-level details.</p>
+                    `;
+                    document.getElementById('activePinBanner').textContent = `${shortName} (${lat.toFixed(4)}°, ${lon.toFixed(4)}°)`;
+
+                    if (customSearchMarker) {
+                      mapInstance.removeLayer(customSearchMarker);
+                    }
+                    customSearchMarker = L.marker([lat, lon]).addTo(mapInstance);
+                    customSearchMarker.bindPopup(`<strong>${shortName}</strong><br>Lat: ${lat.toFixed(4)}, Lon: ${lon.toFixed(4)}`).openPopup();
+                    mapInstance.flyTo([lat, lon], 12, { duration: 1.2 });
+                    statusEl.textContent = `✓ Pinned "${shortName}" on the map.`;
+                  } catch (err) {
+                    statusEl.textContent = 'Unable to reach geocoding service right now. Try selecting a Black Sea tab below.';
+                  }
+            }
+
+            function selectCountry(idx, flyMap = true) {
+                  const c = BLACK_SEA_COUNTRIES[idx];
+                  activeLat = c.lat;
+                  activeLon = c.lon;
+                  document.getElementById('mapSearchStatus').textContent = '';
+
+                  document.getElementById('countryBtns').innerHTML = BLACK_SEA_COUNTRIES.map((item, i) =>
+                    `<button class="btn ${i === idx ? 'btn-teal' : 'btn-outline'} btn-sm" onclick="selectCountry(${i})">${item.name}</button>`
+                  ).join('');
+                  document.getElementById('countryDetailCard').innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <h3 style="color:#38bdf8; margin:0;">${c.name}</h3>
+                      <span class="badge">${c.code}</span>
+                    </div>
+                    <ul style="margin:10px 0 10px 18px; font-size:13.5px; color:#e2e8f0;">
+                      <li><strong>Sovereign Capital:</strong> ${c.capital}</li>
+                      <li><strong>Coastline Length:</strong> ${c.coast}</li>
+                      <li><strong>Strategic Port Hubs:</strong> ${c.ports}</li>
+                      <li><strong>Geographic Coordinates:</strong> ${c.coords}</li>
+                    </ul>
+                    <p style="font-size:13px; color:#99f6e4;"><strong>Regional Insight:</strong> ${c.insight}</p>
+                  `;
+                  document.getElementById('activePinBanner').textContent = `${c.name} — ${c.portLabel} (${c.coords})`;
+
+                  if (mapInstance && countryMarkers[idx]) {
+                    if (flyMap) {
+                      mapInstance.flyTo([c.lat, c.lon], 10, { duration: 1.1 });
+                    }
+                    countryMarkers[idx].openPopup();
+                  }
+            }
+
+            const QUIZ_QUESTIONS = [
+                  { q: "1. Which major European river flows through multiple capital cities before forming a vast delta in Romania and Ukraine on the Black Sea?", opts: ["Rhine", "Danube", "Volga", "Elbe"], ans: 1 },
+                  { q: "2. Which city is the largest European port on the Black Sea, located in Romania?", opts: ["Varna", "Constanța", "Batumi", "Samsun"], ans: 1 },
+                  { q: "3. Which 1936 international agreement regulates naval and maritime passage through the Turkish Straits?", opts: ["Treaty of Lausanne", "Montreux Convention", "Bucharest Protocol", "Odesa Accord"], ans: 1 },
+                  { q: "4. What is the sovereign capital of Georgia?", opts: ["Batumi", "Kutaisi", "Tbilisi", "Yerevan"], ans: 2 },
+                  { q: "5. Which Ukrainian port city serves as the primary northwestern Black Sea maritime hub?", opts: ["Lviv", "Odesa", "Kharkiv", "Dnipro"], ans: 1 },
+                  { q: "6. Which country has the longest southern shoreline along the Black Sea (1,329 km)?", opts: ["Bulgaria", "Romania", "Türkiye", "Georgia"], ans: 2 }
+            ];
+            let userAnswers = {};
+            function renderQuiz() {
+                  let score = 0;
+                  QUIZ_QUESTIONS.forEach((item, idx) => { if (userAnswers[idx] === item.ans) score++; });
+                  document.getElementById('quizScoreText').textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+                  document.getElementById('quizContainer').innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => `
+                    <div style="padding:12px 0; border-bottom:1px solid var(--border);">
+                      <p style="font-weight:700; margin-bottom:8px;">${item.q}</p>
+                      <div class="bar-btns">
+                        ${item.opts.map((opt, oIdx) => {
+                          let cls = 'btn btn-outline btn-sm';
+                          if (userAnswers[qIdx] !== undefined) {
+                            if (oIdx === item.ans) cls = 'btn btn-teal btn-sm';
+                            else if (userAnswers[qIdx] === oIdx) cls = 'btn btn-slate btn-sm';
+                          }
+                          return `<button class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+                        }).join('')}
+                      </div>
+                    </div>
+                  `).join('');
+            }
+            function answerQuiz(qIdx, oIdx) { userAnswers[qIdx] = oIdx; renderQuiz(); }
+
+            selectDictType('bankList');
+            initBlackSeaMap();
+            selectCountry(0);
+            renderQuiz();
+    </script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+python rename_all.py
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote, Ratings &amp; Weather | Nashua Peace Building Initiative</title>
+    <link rel="stylesheet" href="css/npi-style.css">
+    <style>
+        /* Guaranteed visible fallback styles so page never renders blank white */
+        :root {
+            --navy: #0f172a;
+            --teal: #0d9488;
+            --border: #cbd5e1;
+            --muted: #475569;
+        }
+
+        html, body {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            background: #f1f5f9;
+            color: #0f172a;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .npi-header {
+            background: #0f172a;
+            color: #fff;
+            padding: 14px 24px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .brand-badge {
+            background: #0d9488;
+            color: #fff;
+            font-weight: 800;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .brand-title {
+            display: block;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .brand-sub {
+            display: block;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .header-external-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ext-btn {
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            text-decoration: none;
+            font-weight: 600;
+            background: #1e293b;
+            color: #38bdf8;
+            border: 1px solid #334155;
+        }
+
+        .nav-tabs-wrap {
+            margin-top: 12px;
+            overflow-x: auto;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            background: rgba(255,255,255,0.06);
+        }
+
+            .nav-link.active, .nav-link:hover {
+                background: #0d9488;
+                color: #fff;
+            }
+
+        .container {
+            max-width: 1240px;
+            margin: 24px auto;
+            padding: 0 18px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #fff;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .eyebrow {
+            color: #5eead4;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        @media (max-width: 820px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+        }
+
+        .kpi-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 12px 16px;
+            text-align: center;
+        }
+
+            .kpi-card span {
+                display: block;
+                font-size: 11.5px;
+                color: #cbd5e1;
+            }
+
+            .kpi-card strong {
+                font-size: 20px;
+                color: #38bdf8;
+            }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+            .form-group label {
+                display: block;
+                font-weight: 600;
+                font-size: 13px;
+                margin-bottom: 5px;
+                color: #1e293b;
+            }
+
+        .input, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+            color: #0f172a;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 9px 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 13.5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-teal {
+            background: #0d9488;
+            color: #fff;
+        }
+
+        .btn-sky {
+            background: #0284c7;
+            color: #fff;
+        }
+
+        .btn-gold {
+            background: #d97706;
+            color: #fff;
+        }
+
+        .btn-slate {
+            background: #334155;
+            color: #fff;
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 12.5px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #0d9488;
+        }
+
+        .alert-box {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid #6ee7b7;
+            margin-bottom: 18px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .npi-footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 22px;
+            margin-top: 32px;
+            font-size: 13px;
+        }
+
+            .npi-footer a {
+                color: #38bdf8;
+            }
+    </style>
+</head>
+<body>
+    <header class="npi-header">
+        <div class="header-top">
+            <a href="project.html" class="brand">
+                <span class="brand-badge">NPI</span>
+                <div>
+                    <span class="brand-title">Nashua Peace Building Initiative</span>
+                    <span class="brand-sub">Full-Stack Web Application | Student Developer: Pavan Kumar Borra</span>
+                </div>
+            </a>
+            <div class="header-external-links">
+                <a href="index.html" class="ext-btn ext-portfolio">← Back to Portfolio</a>
+                <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="ext-btn ext-class">← Back to Class Website</a>
+            </div>
+        </div>
+        <nav class="nav-tabs-wrap" aria-label="Project Pages">
+            <div class="nav-tabs">
+                <a href="project.html" class="nav-link">🏠 Home</a>
+                <a href="region.html" class="nav-link">🌍 Region</a>
+                <a href="peacebuilding.html" class="nav-link">🕊️ Peacebuilding</a>
+                <a href="partnerships.html" class="nav-link">🤝 Partnerships</a>
+                <a href="organization.html" class="nav-link">🏛️ Organization</a>
+                <a href="ngo-registration.html" class="nav-link">📋 NGO Reg</a>
+                <a href="documents.html" class="nav-link highlight-link">🗺️ Black Sea Map</a>
+                <a href="class-work.html" class="nav-link highlight-link">💰 Grants &amp; Staff</a>
+
+                <a href="practice11.html" class="nav-link highlight-link">⚓ Fleet &amp; Cipher</a>
+                <a href="practice13.html" class="nav-link highlight-link active">🗳️ Vote &amp; Weather</a>
+                <a href="get-involved.html" class="nav-link">🙋 Get Involved</a>
+                <a href="about.html" class="nav-link">ℹ️ About</a>
+                <a href="feedback.html" class="nav-link">💬 Feedback</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="hero-banner" style="padding:26px;">
+            <div>
+                <span class="eyebrow">Council Vote · Project Ratings · Live Weather</span>
+                <h1 style="font-size:28px; margin:6px 0;">Relational Database, Voting, 5-Star Ratings &amp; Weather API</h1>
+                <!--<p style="margin-bottom:6px;">Backed by 5 normalized MySQL tables and 4 stored procedures (<code id="dbSchemaBadge" style="color:#5eead4;">Connecting to MySQL...</code>).</p>-->
+            </div>
+            <div class="grid-2" style="gap:10px;">
+                <div class="kpi-card"><span>MySQL Tables</span><strong>5</strong></div>
+                <div class="kpi-card"><span>Stored Procs</span><strong>4</strong></div>
+                <div class="kpi-card"><span>Total Ballots</span><strong id="kpiTotalVotes">0</strong></div>
+                <div class="kpi-card"><span>Project Reviews</span><strong id="kpiTotalReviews">0</strong></div>
+            </div>
+        </div>
+
+        <div id="p13Alert" class="alert-box" style="display:none;"></div>
+
+        <div class="grid-2" style="margin-bottom:22px;">
+            <div class="card">
+                <h3>🗳️ 1. Vote President of This Class</h3>
+                <div class="form-group">
+                    <label for="voterLabelInput">Your Voter Label</label>
+                    <input type="text" id="voterLabelInput" name="voterLabel" class="input" value="Nashua Peace Initiative Student">
+                </div>
+                <div id="candidateList"></div>
+                <div style="margin-top:14px;"><a href="assets/practice13/vote_class_president_PB.php" target="_blank" class="btn btn-sky">Open Standalone PHP Page →</a></div>
+            </div>
+            <div class="card">
+                <h3>📋 Live Ballot Audit Log</h3>
+                <form onsubmit="addCandidate(event)" style="margin-bottom:14px;">
+                    <div class="form-group">
+                        <label for="newCandName">Write-In Candidate Name</label>
+                        <input id="newCandName" name="newCandName" class="input" required placeholder="Student nominee name">
+                    </div>
+                    <div class="form-group">
+                        <label for="newCandTrack">Platform / Track</label>
+                        <input id="newCandTrack" name="newCandTrack" class="input" required placeholder="MSCS — Open Civic Tech">
+                    </div>
+                    <button type="submit" class="btn btn-teal">Add Candidate</button>
+                </form>
+                <table><thead><tr><th>Voter</th><th>Candidate</th><th>Time</th></tr></thead><tbody id="auditLogBody"></tbody></table>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:22px;">
+            <div class="card">
+                <h3>⭐ 2. Diplomatic Project Ratings</h3>
+                <div id="projectRatingCards"></div>
+                <div style="margin-top:14px;"><a href="assets/practice13/voting_rating_projects_PB.php" target="_blank" class="btn btn-sky">Open Standalone PHP Page →</a></div>
+            </div>
+            <div class="card">
+                <h3>Submit 5-Star Project Review</h3>
+                <form onsubmit="submitProjectRating(event)" style="margin-bottom:14px;">
+                    <div class="form-group">
+                        <label for="rateProjectSelect">Select Project</label>
+                        <select id="rateProjectSelect" name="rateProjectSelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewerNameInput">Reviewer Name</label>
+                        <input id="reviewerNameInput" name="reviewerNameInput" class="input" value="Pavan Kumar Borra">
+                    </div>
+                    <div class="form-group">
+                        <label for="starScoreSelect">Star Rating</label>
+                        <select id="starScoreSelect" name="starScoreSelect">
+                            <option value="5">★★★★★ (5)</option>
+                            <option value="4">★★★★☆ (4)</option>
+                            <option value="3">★★★☆☆ (3)</option>
+                            <option value="2">★★☆☆☆ (2)</option>
+                            <option value="1">★☆☆☆☆ (1)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewCommentInput">Comment</label>
+                        <input id="reviewCommentInput" name="reviewCommentInput" class="input" required placeholder="Evaluation comment...">
+                    </div>
+                    <button type="submit" class="btn btn-teal">Submit 5-Star Rating</button>
+                </form>
+                <div id="reviewFeed"></div>
+            </div>
+        </div>
+
+        <div id="weather" class="grid-2" style="margin-bottom:22px;">
+            <div class="card">
+                <h3>🌤️ 3. Ask for Weather — Open-Meteo REST JSON API</h3>
+                <div class="form-group">
+                    <label for="weatherHubSelect">Select Regional Hub</label>
+                    <select id="weatherHubSelect" name="weatherHubSelect">
+                        <option value="0">Nashua, NH, USA</option>
+                        <option value="1">Constanta, Romania</option>
+                        <option value="2">Odesa, Ukraine</option>
+                        <option value="3">Batumi, Georgia</option>
+                    </select>
+                </div>
+                <div class="bar-btns">
+                    <button class="btn btn-gold" onclick="askForWeather()">🌤️ Ask for Weather (Live API)</button>
+                    <a href="assets/practice13/ask_weather_api_PB.php" target="_blank" class="btn btn-outline">Run Server PHP Weather API</a>
+                </div>
+            </div>
+            <div class="card" id="weatherResultCard"><h3>Live Meteorological Telemetry</h3><p>Click <strong>Ask for Weather</strong> to fetch live Open-Meteo conditions.</p></div>
+        </div>
+
+        <div class="grid-3">
+            <div class="card"><h3>🔌 test_mysql_connection_PB.php</h3><p>Verifies MySQL connection and 5 table row counts.</p><a href="assets/practice13/test_mysql_connection_PB.php" target="_blank" class="btn btn-sky">Execute PHP</a></div>
+            <div class="card"><h3>🗄️ practice13_npi_db.sql</h3><p>Full 5-table MySQL DDL/DML and 4 stored procedures.</p><a href="assets/practice13/practice13_npi_db.sql" download class="btn btn-teal btn-sm">⬇ Download SQL</a></div>
+            <div class="card"><h3>← Back to Nashua Peace Initiative Class</h3><p>Return to Dr. Malita's course directory.</p><a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="btn btn-slate">Open Class Page</a></div>
+        </div>
+    </main>
+
+    <footer class="npi-footer">
+        <p><strong>Notice:</strong> This project is an academic full-stack web application for the Nashua–Black Sea Peace Building Initiative.</p>
+        <p style="margin:6px 0;">HTML5 · CSS3 · JavaScript (ES6+) · PHP 8 · MySQL (csmysql.campus.rivier.edu)</p>
+        <p style="color:#ffffff; margin-bottom:8px;">&copy; 2026 <strong>Pavan Kumar Borra</strong> — Nashua Peace Initiative | Nashua–Black Sea Peace Initiative. All Rights Reserved.</p>
+        <p>
+            <a href="index.html">← Back to Portfolio</a> &nbsp;|&nbsp;
+            <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html">Nashua–Black Sea Regional Initiative</a>
+        </p>
+    </footer>
+    <script src="js/npi-app.js"></script>
+    <script>
+                    // @ts-nocheck
+                    const API_URL = 'assets/practice13/practice13_api_PB.php';
+                    const byId = (id) => document.getElementById(id);
+
+                    const FALLBACK_HUBS = [
+                      { code: 'NSH', city: 'Nashua', region: 'New Hampshire, USA', lat: 42.7654, lon: -71.4676 },
+                      { code: 'CND', city: 'Constanta', region: 'Romania', lat: 44.1733, lon: 28.6383 },
+                      { code: 'ODS', city: 'Odesa', region: 'Ukraine', lat: 46.4825, lon: 30.7233 },
+                      { code: 'BUS', city: 'Batumi', region: 'Georgia', lat: 41.6461, lon: 41.6405 }
+                    ];
+
+                    let candidates = [
+                      { id: 1, name: 'Pavan Kumar Borra', track: 'MS Computer Science (Rivier)', slogan: 'Full-Stack Civic Tech, Open Data & Black Sea Youth Diplomacy', votes: 24 },
+                      { id: 2, name: 'Elena Popescu', track: 'International Mediation Fellow', slogan: 'Cross-Border Maritime Corridors & Transparent Grant Governance', votes: 19 },
+                      { id: 3, name: 'Dr. Marcus Vance', track: 'Peace & Conflict Studies Lead', slogan: 'Academic Symposiums & Student-Led Community Mediation', votes: 15 },
+                      { id: 4, name: 'Taras Kovalenko', track: 'Environmental Security Cohort', slogan: 'Coastal Youth Exchange & Sustainable Port Cooperation', votes: 12 }
+                    ];
+                    let auditLogs = [{ voter: 'Rivier MSCS Cohort #1', candidate: 'Pavan Kumar Borra', time: '2026-12-07 18:10' }];
+                    let projects = [
+                      { id: 1, code: 'NPI-101', title: 'Black Sea Youth Diplomacy & Coding Exchange', budget: 45000, stars: 48, count: 10 },
+                      { id: 2, code: 'NPI-102', title: 'Greater Nashua Community Mediation Clinics', budget: 14500, stars: 39, count: 8 },
+                      { id: 3, code: 'NPI-103', title: 'Humanitarian Maritime Logistics Corridor', budget: 68000, stars: 57, count: 12 },
+                      { id: 4, code: 'NPI-104', title: 'Caucasus-Black Sea Environmental Peace Forum', budget: 22000, stars: 31, count: 7 }
+                    ];
+                    let reviews = [{ project: 'NPI-101', reviewer: 'Sarah Jenkins', stars: 5, comment: 'Strong cross-cultural student participation.' }];
+
+                    function showBanner(msg, isWarn = false) {
+                      const al = byId('p13Alert');
+                      if (!al) return;
+                      al.textContent = msg;
+                      al.style.background = isWarn ? '#fef3c7' : '#ecfdf5';
+                      al.style.borderColor = isWarn ? '#f59e0b' : '#6ee7b7';
+                      al.style.color = isWarn ? '#92400e' : '#065f46';
+                      al.style.display = 'block';
+                    }
+
+                    async function syncWithMySQL(payload = null) {
+                      const badge = byId('dbSchemaBadge');
+                      try {
+                        const opts = payload
+                          ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }
+                          : { method: 'GET' };
+                        const res = await fetch(API_URL, opts);
+                        const data = await res.json();
+                        if (data && data.ok) {
+                          candidates = data.candidates;
+                          auditLogs = data.auditLogs;
+                          projects = data.projects;
+                          reviews = data.reviews;
+                          if (badge) badge.textContent = `Live MySQL Connected: ${data.schema}`;
+                          renderElection();
+                          renderRatings();
+                          return true;
+                        } else if (data && data.error && badge) {
+                          badge.textContent = `MySQL Error: ${data.error}`;
+                        }
+                      } catch (e) {
+                        if (badge) badge.textContent = 'Offline Preview Mode (Check practice13_api_PB.php credentials)';
+                      }
+                      renderElection();
+                      renderRatings();
+                      return false;
+                    }
+
+                    function renderElection() {
+                      const total = candidates.reduce((s, c) => s + c.votes, 0);
+                      const kpiVotes = byId('kpiTotalVotes');
+                      const candList = byId('candidateList');
+                      const auditBody = byId('auditLogBody');
+
+                      if (kpiVotes) kpiVotes.textContent = String(total);
+                      if (candList) {
+                        candList.innerHTML = [...candidates].sort((a, b) => b.votes - a.votes).map(c => {
+                          const pct = total ? ((c.votes / total) * 100).toFixed(1) : '0';
+                          return `<div style="padding:10px 0; border-bottom:1px solid var(--border);"><div style="display:flex; justify-content:space-between; align-items:center;"><div><strong>${c.name}</strong> <span class="badge">${c.track}</span></div><button class="btn btn-teal" onclick="castVote(${c.id})">Vote (${c.votes} · ${pct}%)</button></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+                        }).join('');
+                      }
+                      if (auditBody) {
+                        auditBody.innerHTML = auditLogs.slice(0, 8).map(a => `<tr><td>${a.voter}</td><td><strong>${a.candidate}</strong></td><td>${a.time}</td></tr>`).join('');
+                      }
+                    }
+
+                    async function castVote(id) {
+                      const voterInput = byId('voterLabelInput');
+                      const voter = (voterInput && 'value' in voterInput ? voterInput.value.trim() : '') || 'Nashua Peace Initiative Student';
+                      const saved = await syncWithMySQL({ action: 'vote', candidate_id: id, voter });
+                      if (saved) {
+                        showBanner(`✓ Vote saved permanently to database(${id}, '${voter}').`);
+                      } else {
+                        const c = candidates.find(x => x.id === id);
+                        if (c) c.votes++;
+                        auditLogs.unshift({ voter, candidate: c ? c.name : 'Candidate', time: new Date().toLocaleTimeString() });
+                        renderElection();
+                        showBanner('⚠️ Could not reach MySQL API — check password in practice13_api_PB.php.', true);
+                      }
+                    }
+
+                    async function addCandidate(e) {
+                      e.preventDefault();
+                      const nameEl = byId('newCandName');
+                      const trackEl = byId('newCandTrack');
+                      const voterEl = byId('voterLabelInput');
+                      const name = nameEl && 'value' in nameEl ? nameEl.value.trim() : '';
+                      const track = trackEl && 'value' in trackEl ? trackEl.value.trim() : '';
+                      const voter = (voterEl && 'value' in voterEl ? voterEl.value.trim() : '') || 'Write-In Nomination';
+                      e.target.reset();
+                      const saved = await syncWithMySQL({ action: 'add_candidate', name, track, voter });
+                      if (saved) {
+                        showBanner(`✓ Candidate "${name}" inserted into MySQL table class_president_candidates! Refreshing will keep this record.`);
+                      } else {
+                        candidates.push({ id: Date.now(), name, track, slogan: 'Write-In', votes: 1 });
+                        renderElection();
+                        showBanner('⚠️ Could not reach MySQL API — check password in practice13_api_PB.php.', true);
+                      }
+                    }
+
+                    function renderRatings() {
+                      const kpiRev = byId('kpiTotalReviews');
+                      const sel = byId('rateProjectSelect');
+                      const cards = byId('projectRatingCards');
+                      const feed = byId('reviewFeed');
+
+                      if (kpiRev) kpiRev.textContent = String(projects.reduce((s, p) => s + p.count, 0));
+                      if (sel) sel.innerHTML = projects.map(p => `<option value="${p.id}">${p.code} — ${p.title}</option>`).join('');
+                      if (cards) {
+                        cards.innerHTML = projects.map(p => `<div style="padding:10px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between;"><div><span class="badge">${p.code}</span> <strong>${p.title}</strong></div><strong style="color:#d97706;">★ ${(p.stars / Math.max(p.count, 1)).toFixed(2)} / 5.0</strong></div>`).join('');
+                      }
+                      if (feed) {
+                        feed.innerHTML = reviews.slice(0, 5).map(r => `<div style="padding:8px; background:#f8fafc; border-radius:6px; margin-bottom:6px; font-size:13px;"><strong>${r.reviewer}</strong> (${r.project}): ${'★'.repeat(r.stars)} — ${r.comment}</div>`).join('');
+                      }
+                    }
+
+                    async function submitProjectRating(e) {
+                      e.preventDefault();
+                      const projEl = byId('rateProjectSelect');
+                      const starEl = byId('starScoreSelect');
+                      const revEl = byId('reviewerNameInput');
+                      const commEl = byId('reviewCommentInput');
+
+                      const pid = parseInt(projEl && 'value' in projEl ? projEl.value : '1', 10);
+                      const stars = parseInt(starEl && 'value' in starEl ? starEl.value : '5', 10);
+                      const reviewer = (revEl && 'value' in revEl ? revEl.value.trim() : '') || 'Pavan Kumar Borra';
+                      const comment = commEl && 'value' in commEl ? commEl.value.trim() : '';
+                      if (commEl && 'value' in commEl) commEl.value = '';
+
+                      const saved = await syncWithMySQL({ action: 'rate_project', project_id: pid, reviewer, stars, comment });
+                      if (saved) {
+                        showBanner(`✓ ${stars}-star review saved permanently to MySQL via CALL sp_SubmitProjectRating().`);
+                      } else {
+                        const p = projects.find(x => x.id === pid);
+                        if (p) { p.stars += stars; p.count += 1; }
+                        reviews.unshift({ project: p ? p.code : 'NPI', reviewer, stars, comment });
+                        renderRatings();
+                        showBanner('⚠️ Could not reach MySQL API — check password in practice13_api_PB.php.', true);
+                      }
+                    }
+
+                    async function askForWeather() {
+                      const hubEl = byId('weatherHubSelect');
+                      const idx = parseInt(hubEl && 'value' in hubEl ? hubEl.value : '0', 10) || 0;
+                      const h = FALLBACK_HUBS[idx];
+                      const box = byId('weatherResultCard');
+                      if (!box) return;
+                      box.innerHTML = `<h3>Querying Open-Meteo for ${h.city}...</h3>`;
+                      try {
+                        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${h.lat}&longitude=${h.lon}&current_weather=true&temperature_unit=fahrenheit&windspeed_unit=mph`);
+                        const cw = (await res.json()).current_weather;
+                        box.innerHTML = `<span class="badge">${h.code} · OPEN-METEO REST JSON</span><h3 style="margin-top:8px;">${h.city}, ${h.region}</h3><p><strong>Temperature:</strong> ${cw.temperature} °F | <strong>Wind:</strong> ${cw.windspeed} mph | <strong>Code:</strong> ${cw.weathercode}</p><p style="font-size:12px; color:var(--muted);">Observed UTC: ${cw.time}</p>`;
+                      } catch {
+                        box.innerHTML = `<p>Unable to reach API; use <code>ask_weather_api_PB.php</code>.</p>`;
+                      }
+                    }
+
+                    renderElection();
+                    renderRatings();
+                    syncWithMySQL();
+    </script>
+</body>
+</html>

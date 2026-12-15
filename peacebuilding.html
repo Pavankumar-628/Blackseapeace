@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peacebuilding &amp; Dialogue Framework | Nashua Peace Building Initiative</title>
+    <link rel="stylesheet" href="css/npi-style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .pb-eyebrow {
+            display: inline-block;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #0f766e;
+            background: #ccfbf1;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .pb-pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .pb-pill {
+            background: #0f172a;
+            color: #99f6e4;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #1e293b;
+        }
+
+        /* Interactive Selector Cards (Principles & Scenarios) */
+        .pb-choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .pb-choice-btn {
+            text-align: left;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            font-family: inherit;
+        }
+
+            .pb-choice-btn:hover {
+                border-color: #0d9488;
+                background: #f0fdfa;
+                transform: translateY(-1px);
+            }
+
+            .pb-choice-btn.active {
+                border-color: #0f766e;
+                background: #ecfdf5;
+                box-shadow: 0 6px 16px rgba(13, 148, 136, 0.14);
+            }
+
+            .pb-choice-btn .icon-top {
+                font-size: 22px;
+                display: block;
+                margin-bottom: 6px;
+            }
+
+            .pb-choice-btn strong {
+                display: block;
+                font-size: 14.5px;
+                color: #0f172a;
+                margin-bottom: 4px;
+            }
+
+            .pb-choice-btn span {
+                font-size: 12.5px;
+                color: #475569;
+            }
+
+        .pb-detail-spotlight {
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 12px;
+            padding: 20px 22px;
+            border-left: 5px solid #14b8a6;
+        }
+
+            .pb-detail-spotlight .spot-tag {
+                font-size: 11.5px;
+                font-weight: 800;
+                letter-spacing: 0.08em;
+                color: #5eead4;
+                text-transform: uppercase;
+            }
+
+            .pb-detail-spotlight h4 {
+                margin: 6px 0 10px;
+                font-size: 19px;
+                color: #ffffff;
+            }
+
+            .pb-detail-spotlight p {
+                color: #cbd5e1;
+                font-size: 14px;
+                line-height: 1.55;
+                margin-bottom: 12px;
+            }
+
+        .pb-try-box {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            color: #e2e8f0;
+        }
+
+            .pb-try-box strong {
+                color: #facc15;
+            }
+
+        /* Session Planner */
+        .agenda-step-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+
+        .agenda-num {
+            background: #0f766e;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 13px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Source Verification Checklist */
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 10px 0 16px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0d9488, #10b981);
+            transition: width 0.25s ease;
+        }
+
+        .check-item-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            margin-bottom: 9px;
+            cursor: pointer;
+            background: #ffffff;
+            transition: 0.15s;
+        }
+
+            .check-item-row:hover {
+                border-color: #0d9488;
+                background: #f0fdfa;
+            }
+
+            .check-item-row.checked {
+                background: #ecfdf5;
+                border-color: #10b981;
+            }
+
+            .check-item-row input[type="checkbox"] {
+                width: 18px;
+                height: 18px;
+                accent-color: #0f766e;
+                cursor: pointer;
+            }
+
+        /* Accordion FAQs */
+        .faq-item {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .faq-btn {
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: none;
+            padding: 14px 16px;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+            .faq-btn:hover {
+                background: #f1f5f9;
+            }
+
+        .faq-answer {
+            padding: 14px 16px;
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.55;
+            border-top: 1px solid #e2e8f0;
+            display: none;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header class="npi-header">
+        <div class="header-top">
+            <a href="project.html" class="brand">
+                <span class="brand-badge">NPI</span>
+                <div>
+                    <span class="brand-title">Nashua Peace Building Initiative</span>
+                    <span class="brand-sub">Transatlantic Civic Diplomacy &amp; Black Sea Regional Coordination</span>
+                </div>
+            </a>
+            <div class="header-external-links">
+                <a href="index.html" class="ext-btn ext-portfolio">← Back to Portfolio</a>
+                <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="ext-btn ext-class">← Back to Class Website</a>
+            </div>
+        </div>
+        <nav class="nav-tabs-wrap" aria-label="Project Pages">
+            <div class="nav-tabs">
+                <a href="project.html" class="nav-link">🏠 Home</a>
+                <a href="region.html" class="nav-link">🌍 Region</a>
+                <a href="peacebuilding.html" class="nav-link active">🕊️ Peacebuilding</a>
+                <a href="partnerships.html" class="nav-link">🤝 Partnerships</a>
+                <a href="organization.html" class="nav-link">🏛️ Organization</a>
+                <a href="ngo-registration.html" class="nav-link">📋 NGO Reg</a>
+                <a href="documents.html" class="nav-link highlight-link">🗺️ Black Sea Map</a>
+                <a href="class-work.html" class="nav-link highlight-link">💰 Grants &amp; Staff</a>
+                
+                <a href="practice11.html" class="nav-link highlight-link">⚓ Fleet &amp; Cipher</a>
+                <a href="practice13.html" class="nav-link highlight-link">🗳️ Vote &amp; Weather</a>
+                <a href="get-involved.html" class="nav-link">🙋 Get Involved</a>
+                <a href="about.html" class="nav-link">ℹ️ About</a>
+                <a href="feedback.html" class="nav-link">💬 Feedback</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- HERO SECTION -->
+        <div class="hero-banner full-col">
+            <div>
+                <span class="eyebrow">DIALOGUE &bull; LEARNING &bull; UNDERSTANDING</span>
+                <h1>Peacebuilding begins with understanding.</h1>
+                <p>Explore educational approaches to respectful dialogue, evidence-based discussion, and conflict mitigation in the Black Sea regional context.</p>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+                    <a href="#learning-framework" class="btn btn-teal">View Framework ↓</a>
+                    <a href="#session-planner" class="btn btn-gold">Open Session Planner ↗</a>
+                    <a href="documents.html" class="btn btn-outline" style="color:#000000; border-color:rgba(13, 148, 136, 0.14);">Explore Black Sea Map ↗</a>
+                </div>
+                <p style="font-size:12px; color:#94a3b8; margin-top:12px; margin-bottom:0;">
+                    <em>Educational content and sample activities — designed for community workshops and academic dialogue simulation.</em>
+                </p>
+            </div>
+        </div>
+
+        <!-- PRACTICAL PRINCIPLE CALLOUT -->
+        <div class="card" style="margin-bottom:22px; border-left:5px solid #0d9488;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+                <div>
+                    <span class="pb-eyebrow">🕊️ A Practical Principle</span>
+                    <h3 style="margin:4px 0 6px;">Understand first. Respond thoughtfully.</h3>
+                    <p style="color:var(--muted); font-size:14px; margin:0;">Good discussion makes room for evidence, uncertainty, different perspectives, and respectful disagreement.</p>
+                </div>
+                <div class="pb-pill-row" style="margin-top:0;">
+                    <span class="pb-pill">👂 Listen</span>
+                    <span class="pb-pill">🔎 Verify</span>
+                    <span class="pb-pill">📝 Reflect</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 01 · LEARNING FRAMEWORK -->
+        <div class="card" id="learning-framework" style="margin-bottom:22px;">
+            <span class="pb-eyebrow">01 &bull; Learning Framework</span>
+            <h3>Four habits for constructive dialogue</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">Select a principle below to inspect its practical facilitation technique.</p>
+
+            <div class="pb-choice-grid" id="principleButtons">
+                <button type="button" class="pb-choice-btn active" onclick="selectPrinciple(0)">
+                    <span class="icon-top">👂</span>
+                    <strong>Listen before responding</strong>
+                    <span>Click to explore application →</span>
+                </button>
+                <button type="button" class="pb-choice-btn" onclick="selectPrinciple(1)">
+                    <span class="icon-top">🔎</span>
+                    <strong>Separate facts from interpretation</strong>
+                    <span>Click to explore application →</span>
+                </button>
+                <button type="button" class="pb-choice-btn" onclick="selectPrinciple(2)">
+                    <span class="icon-top">🤝</span>
+                    <strong>Explore shared concerns</strong>
+                    <span>Click to explore application →</span>
+                </button>
+                <button type="button" class="pb-choice-btn" onclick="selectPrinciple(3)">
+                    <span class="icon-top">📝</span>
+                    <strong>Reflect and learn</strong>
+                    <span>Click to explore application →</span>
+                </button>
+            </div>
+
+            <div class="pb-detail-spotlight" id="principleSpotlight"></div>
+        </div>
+
+        <!-- 02 · SCENARIO EXPLORER -->
+        <div class="card" id="scenario-explorer" style="margin-bottom:22px;">
+            <span class="pb-eyebrow">02 &bull; Scenario Explorer</span>
+            <h3>Practice thinking through difficult conversations</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">These illustrative scenarios help facilitators and students navigate common Black Sea and civic dialogue challenges.</p>
+
+            <div class="pb-choice-grid" id="scenarioButtons">
+                <button type="button" class="pb-choice-btn active" onclick="selectScenario(0)">
+                    <span class="icon-top">📰</span>
+                    <strong>Conflicting reports</strong>
+                    <span>Participants encounter different accounts of a regional event.</span>
+                </button>
+                <button type="button" class="pb-choice-btn" onclick="selectScenario(1)">
+                    <span class="icon-top">🌐</span>
+                    <strong>Cultural misunderstanding</strong>
+                    <span>A comment is interpreted differently across regional backgrounds.</span>
+                </button>
+                <button type="button" class="pb-choice-btn" onclick="selectScenario(2)">
+                    <span class="icon-top">⚖️</span>
+                    <strong>Competing priorities</strong>
+                    <span>A group disagrees on which humanitarian or educational topic comes first.</span>
+                </button>
+            </div>
+
+            <div class="pb-detail-spotlight" id="scenarioSpotlight" style="border-left-color:#facc15;"></div>
+        </div>
+
+        <!-- 03 · SESSION PLANNER & 04 · INFORMATION QUALITY -->
+        <div class="grid-2" id="session-planner" style="margin-bottom:22px;">
+            <!-- 03 SESSION PLANNER -->
+            <div class="card">
+                <span class="pb-eyebrow">03 &bull; Session Planner</span>
+                <h3>Build a sample dialogue session</h3>
+                <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">Adjust participants, duration, and activity format to generate a timed facilitator agenda.</p>
+
+                <div class="form-group">
+                    <label for="planParticipants">Planned Participants: <strong id="lblParticipants" style="color:#0f766e;">12</strong></label>
+                    <input type="range" id="planParticipants" min="4" max="40" value="12" style="width:100%; accent-color:#0f766e;" oninput="updateSessionAgenda()">
+                </div>
+
+                <div class="form-group">
+                    <label for="planDuration">Session Duration: <strong id="lblDuration" style="color:#0f766e;">45 minutes</strong></label>
+                    <select id="planDuration" onchange="updateSessionAgenda()">
+                        <option value="30">30 minutes — Express Briefing</option>
+                        <option value="45" selected>45 minutes — Standard Workshop</option>
+                        <option value="60">60 minutes — Extended Dialogue</option>
+                        <option value="90">90 minutes — Multi-Hub Roundtable</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="planFormat">Activity Format</label>
+                    <select id="planFormat" onchange="updateSessionAgenda()">
+                        <option value="Listening circle" selected>Listening circle</option>
+                        <option value="Source verification lab">Source verification lab</option>
+                        <option value="Shared priorities mapping">Shared priorities mapping</option>
+                        <option value="Port community case simulation">Port community case simulation</option>
+                    </select>
+                </div>
+
+                <div class="pb-try-box" style="background:#f0fdfa; border-color:#99f6e4; color:#0f172a; margin-bottom:14px;">
+                    <strong style="color:#0f766e;">Facilitation tip:</strong> <span id="facilitationTipText"></span>
+                </div>
+
+                <div style="background:#0f172a; color:#ffffff; padding:14px 16px; border-radius:10px; margin-bottom:12px;">
+                    <div style="font-size:11.5px; color:#5eead4; font-weight:800; letter-spacing:0.06em;">YOUR SAMPLE AGENDA</div>
+                    <div style="font-size:17px; font-weight:800; margin-top:2px;" id="agendaHeading">Listening circle &bull; 45 min</div>
+                    <div style="font-size:12.5px; color:#94a3b8;" id="agendaSubheading">12 planned participants &bull; illustrative session</div>
+                </div>
+
+                <div id="agendaStepsContainer"></div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+                    <button type="button" class="btn btn-teal btn-sm" onclick="copyAgendaText()" id="btnCopyAgenda">📋 Copy Agenda</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="resetSessionPlanner()">Reset Planner</button>
+                </div>
+            </div>
+
+            <!-- 04 INFORMATION QUALITY CHECKLIST -->
+            <div class="card">
+                <span class="pb-eyebrow">04 &bull; Information Quality</span>
+                <h3>Check a source before sharing it</h3>
+                <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">Use this verification checklist when reviewing reports about Black Sea or regional events.</p>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:13.5px; font-weight:700;">
+                    <span id="checklistStatusText">0 of 5 checks completed</span>
+                    <span id="checklistPercentText" style="color:#0f766e;">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="checklistProgressFill"></div>
+                </div>
+
+                <div id="sourceChecklistContainer">
+                    <label class="check-item-row">
+                        <input type="checkbox" onchange="updateChecklistProgress()">
+                        <span>Identify the original publisher and author credentials</span>
+                    </label>
+                    <label class="check-item-row">
+                        <input type="checkbox" onchange="updateChecklistProgress()">
+                        <span>Check the original publication date and geographic context</span>
+                    </label>
+                    <label class="check-item-row">
+                        <input type="checkbox" onchange="updateChecklistProgress()">
+                        <span>Compare with at least one independent credible source</span>
+                    </label>
+                    <label class="check-item-row">
+                        <input type="checkbox" onchange="updateChecklistProgress()">
+                        <span>Separate verified facts from opinion, framing, or allegations</span>
+                    </label>
+                    <label class="check-item-row">
+                        <input type="checkbox" onchange="updateChecklistProgress()">
+                        <span>Record explicitly what remains uncertain or unconfirmed</span>
+                    </label>
+                </div>
+
+                <p style="font-size:12.5px; color:var(--muted); margin-top:10px;">
+                    <em>Completing the checklist strengthens media literacy, though it does not by itself prove that a claim is true.</em>
+                </p>
+                <button type="button" class="btn btn-outline btn-sm" onclick="clearSourceChecklist()">Clear Checklist</button>
+            </div>
+        </div>
+
+        <!-- 05 · PRACTICAL APPROACHES -->
+        <div class="card" style="margin-bottom:22px;">
+            <span class="pb-eyebrow">05 &bull; Practical Approaches</span>
+            <h3>Small habits that improve discussion</h3>
+            <div class="grid-2" style="margin-top:12px;">
+                <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+                    <h4 style="margin-bottom:6px;">💬 Respectful communication</h4>
+                    <p style="font-size:13.5px; color:var(--muted); margin:0;">Use clear language, ask clarifying questions before making assumptions, and challenge ideas without attacking people.</p>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+                    <h4 style="margin-bottom:6px;">📚 Evidence-based learning</h4>
+                    <p style="font-size:13.5px; color:var(--muted); margin:0;">Use credible references, include relevant historical and geographic context, and explain where information is incomplete.</p>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+                    <h4 style="margin-bottom:6px;">🧩 Inclusive participation</h4>
+                    <p style="font-size:13.5px; color:var(--muted); margin:0;">Make room for different perspectives, accessible multilingual participation, and balanced speaking time across all participants.</p>
+                </div>
+                <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+                    <h4 style="margin-bottom:6px;">🌱 Reflection and accountability</h4>
+                    <p style="font-size:13.5px; color:var(--muted); margin:0;">Record learning outcomes, invite participant feedback, and correct mistakes transparently when stronger evidence emerges.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 06 · LEARN MORE (FAQ ACCORDION) -->
+        <div class="card">
+            <span class="pb-eyebrow">06 &bull; Learn More</span>
+            <h3>Peacebuilding questions</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">Understand what civic dialogue can offer — and what it cannot guarantee.</p>
+
+            <div class="faq-item open">
+                <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+                    <span>What does Track Two diplomacy mean?</span>
+                    <span>−</span>
+                </button>
+                <div class="faq-answer">
+                    It generally refers to informal, non-governmental dialogue involving academics, community leaders, educators, and civil society members. Track Two initiatives build mutual understanding and practical cooperation alongside official diplomacy, though they do not replace formal state-to-state negotiations.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+                    <span>Does dialogue guarantee conflict resolution?</span>
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    No. Structured dialogue reduces miscommunication, surfaces shared humanitarian concerns, and builds trust among local communities, but lasting political or territorial conflict resolution depends on broader institutional, legal, and diplomatic agreements.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+                    <span>Are these activities real events or educational simulations?</span>
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    The frameworks, scenarios, and session agendas on this page are educational models created for the Nashua Peace Building Initiative to support community workshops in Nashua, NH and academic simulations focused on the Black Sea region.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="npi-footer">
+        <p><strong>Notice:</strong> Supporting transatlantic civic dialogue, humanitarian logistics, and community peacebuilding across Nashua, NH and the Black Sea region.</p>
+        <p style="margin:6px 0;">Nashua Peace Building Initiative &bull; Dialogue &amp; Peacebuilding Education Desk</p>
+        <p style="color:#ffffff; margin-bottom:8px;">&copy; 2026 <strong>Pavan Kumar Borra</strong> — Nashua Peace Building Initiative. All Rights Reserved.</p>
+        <p>
+            <a href="index.html">← Back to Portfolio</a> &nbsp;|&nbsp;
+            <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html">← Back to Class Website</a>
+        </p>
+    </footer>
+
+    <script src="js/npi-app.js"></script>
+    <script>
+            // @ts-nocheck
+            const PRINCIPLES = [
+              {
+                code: 'PRINCIPLE 01',
+                icon: '👂',
+                title: 'Listen before responding',
+                desc: 'Give participants room to explain their perspectives, lived experiences, and local concerns without interruption or premature rebuttal.',
+                tryThis: 'Use open-ended questions ("What led you to see it that way?") and summarize what you heard before offering your own view.'
+              },
+              {
+                code: 'PRINCIPLE 02',
+                icon: '🔎',
+                title: 'Separate facts from interpretation',
+                desc: 'Distinguish between documented, verifiable events and the personal, historical, or media interpretations attached to them.',
+                tryThis: 'Ask the group to list verified dates and primary sources in one column and differing interpretations in a second column.'
+              },
+              {
+                code: 'PRINCIPLE 03',
+                icon: '🤝',
+                title: 'Explore shared concerns',
+                desc: 'Even when groups disagree on causes or policy, they often share practical concerns such as civilian safety, port commerce, environmental health, and family stability.',
+                tryThis: 'Shift from positional debate ("Who is right?") to problem-solving ("What practical outcome protects local families on both sides?").'
+              },
+              {
+                code: 'PRINCIPLE 04',
+                icon: '📝',
+                title: 'Reflect and learn',
+                desc: 'Constructive dialogue treats new evidence as an opportunity to refine understanding rather than a personal defeat.',
+                tryThis: 'Close every session by asking each participant to name one assumption they reconsidered or one new question they want to research.'
+              }
+            ];
+
+            const SCENARIOS = [
+              {
+                icon: '📰',
+                title: 'Conflicting reports',
+                challenge: 'How can a group discuss disputed information without spreading unverified claims or escalating tension?',
+                approach: 'Compare credible independent sources, record exact publication dates, identify what remains uncertain, and avoid presenting allegations as established facts.',
+                question: 'Which parts of the report are independently verified, which parts are disputed, and what is still unknown?'
+              },
+              {
+                icon: '🌐',
+                title: 'Cultural misunderstanding',
+                challenge: 'A phrase or historical reference is interpreted as dismissive by participants from another Black Sea or diaspora background.',
+                approach: 'Pause the discussion, invite the speaker to clarify their intended meaning, and allow affected participants to explain how the wording landed without assigning bad intent.',
+                question: 'What was intended by the statement, how was it heard, and what shared vocabulary can we agree on going forward?'
+              },
+              {
+                icon: '⚖️',
+                title: 'Competing priorities',
+                challenge: 'Participants disagree about whether a workshop should prioritize immediate displaced-family aid in Nashua or long-term Black Sea environmental monitoring.',
+                approach: 'Acknowledge the legitimacy of both needs, map short-term versus long-term goals, and allocate dedicated agenda blocks so neither concern is dismissed.',
+                question: 'How do immediate humanitarian relief and long-term regional resilience reinforce each other?'
+              }
+            ];
+
+            const FORMAT_DETAILS = {
+              'Listening circle': {
+                tip: 'Give each person uninterrupted time to speak, listen actively, and paraphrase respectfully before transitioning.',
+                steps: [
+                  { label: 'Opening and ground rules', ratio: 0.16 },
+                  { label: 'Structured listening circle rounds', ratio: 0.56 },
+                  { label: 'Reflection and next steps', ratio: 0.28 }
+                ]
+              },
+              'Source verification lab': {
+                tip: 'Provide two contrasting news excerpts and have small pairs apply the 5-step source checklist before sharing findings.',
+                steps: [
+                  { label: 'Briefing & source distribution', ratio: 0.18 },
+                  { label: 'Paired verification & cross-checking', ratio: 0.54 },
+                  { label: 'Group debrief on uncertainties', ratio: 0.28 }
+                ]
+              },
+              'Shared priorities mapping': {
+                tip: 'Focus on identifying at least three concrete civic or humanitarian needs every participant agrees are important.',
+                steps: [
+                  { label: 'Context framing & objectives', ratio: 0.15 },
+                  { label: 'Collaborative concern mapping', ratio: 0.55 },
+                  { label: 'Action synthesis & commitments', ratio: 0.30 }
+                ]
+              },
+              'Port community case simulation': {
+                tip: 'Assign stakeholder roles (port coordinator, educator, displaced family liaison) to practice collaborative problem-solving.',
+                steps: [
+                  { label: 'Role briefing & scenario setup', ratio: 0.20 },
+                  { label: 'Multi-stakeholder dialogue round', ratio: 0.52 },
+                  { label: 'Out-of-role reflection & takeaways', ratio: 0.28 }
+                ]
+              }
+            };
+
+            function selectPrinciple(idx) {
+              const p = PRINCIPLES[idx];
+              document.querySelectorAll('#principleButtons .pb-choice-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === idx);
+              });
+              document.getElementById('principleSpotlight').innerHTML = `
+                <span class="spot-tag">${p.code}</span>
+                <h4>${p.icon} ${p.title}</h4>
+                <p>${p.desc}</p>
+                <div class="pb-try-box"><strong>Try this:</strong> ${p.tryThis}</div>
+              `;
+            }
+
+            function selectScenario(idx) {
+              const s = SCENARIOS[idx];
+              document.querySelectorAll('#scenarioButtons .pb-choice-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === idx);
+              });
+              document.getElementById('scenarioSpotlight').innerHTML = `
+                <span class="spot-tag" style="color:#facc15;">SELECTED SCENARIO</span>
+                <h4>${s.icon} ${s.title}</h4>
+                <p><strong style="color:#ffffff;">The challenge:</strong> ${s.challenge}</p>
+                <p><strong style="color:#5eead4;">A constructive approach:</strong> ${s.approach}</p>
+                <div class="pb-try-box"><strong>Discussion question:</strong> ${s.question}</div>
+              `;
+            }
+
+            function updateSessionAgenda() {
+              const participants = parseInt(document.getElementById('planParticipants').value, 10);
+              const duration = parseInt(document.getElementById('planDuration').value, 10);
+              const format = document.getElementById('planFormat').value;
+              const cfg = FORMAT_DETAILS[format];
+
+              document.getElementById('lblParticipants').textContent = participants;
+              document.getElementById('lblDuration').textContent = `${duration} minutes`;
+              document.getElementById('facilitationTipText').textContent = cfg.tip;
+              document.getElementById('agendaHeading').textContent = `${format} • ${duration} min`;
+              document.getElementById('agendaSubheading').textContent = `${participants} planned participants • illustrative session`;
+
+              const m1 = Math.round(duration * cfg.steps[0].ratio);
+              const m2 = Math.round(duration * cfg.steps[1].ratio);
+              const m3 = duration - m1 - m2;
+              const mins = [m1, m2, m3];
+
+              document.getElementById('agendaStepsContainer').innerHTML = cfg.steps.map((st, idx) => `
+                <div class="agenda-step-card">
+                  <div class="agenda-num">0${idx + 1}</div>
+                  <div>
+                    <strong style="color:#0f172a; font-size:14px;">${st.label}: ${mins[idx]} minutes</strong>
+                    <div style="font-size:12px; color:#64748b;">Facilitated block for ${participants} participants</div>
+                  </div>
+                </div>
+              `).join('');
+            }
+
+            function resetSessionPlanner() {
+              document.getElementById('planParticipants').value = 12;
+              document.getElementById('planDuration').value = '45';
+              document.getElementById('planFormat').value = 'Listening circle';
+              updateSessionAgenda();
+            }
+
+            function copyAgendaText() {
+              const heading = document.getElementById('agendaHeading').textContent;
+              const sub = document.getElementById('agendaSubheading').textContent;
+              const steps = Array.from(document.querySelectorAll('#agendaStepsContainer .agenda-step-card strong'))
+                .map((el, i) => `0${i + 1}. ${el.textContent}`)
+                .join('\n');
+              const fullText = `Nashua Peace Building Initiative — Sample Session Agenda\n${heading} (${sub})\n\n${steps}`;
+              navigator.clipboard?.writeText(fullText);
+              const btn = document.getElementById('btnCopyAgenda');
+              btn.textContent = '✓ Agenda Copied';
+              setTimeout(() => { btn.textContent = '📋 Copy Agenda'; }, 2000);
+            }
+
+            function updateChecklistProgress() {
+              const boxes = document.querySelectorAll('#sourceChecklistContainer input[type="checkbox"]');
+              let done = 0;
+              boxes.forEach(cb => {
+                const row = cb.closest('.check-item-row');
+                if (cb.checked) {
+                  done++;
+                  row.classList.add('checked');
+                } else {
+                  row.classList.remove('checked');
+                }
+              });
+              const pct = Math.round((done / boxes.length) * 100);
+              document.getElementById('checklistStatusText').textContent = `${done} of ${boxes.length} checks completed`;
+              document.getElementById('checklistPercentText').textContent = `${pct}%`;
+              document.getElementById('checklistProgressFill').style.width = `${pct}%`;
+            }
+
+            function clearSourceChecklist() {
+              document.querySelectorAll('#sourceChecklistContainer input[type="checkbox"]').forEach(cb => {
+                cb.checked = false;
+              });
+              updateChecklistProgress();
+            }
+
+            function toggleFaq(btn) {
+              const item = btn.closest('.faq-item');
+              const isOpen = item.classList.toggle('open');
+              btn.querySelector('span:last-child').textContent = isOpen ? '−' : '+';
+            }
+
+            // Initialize default interactive states on load
+            selectPrinciple(0);
+            selectScenario(0);
+            updateSessionAgenda();
+    </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Home | Nashua Peace Building Initiative</title>
+  <link rel="stylesheet" href="css/npi-style.css">
+</head>
+<body>
+  <header class="npi-header">
+    <div class="header-top">
+      <a href="project.html" class="brand">
+        <span class="brand-badge">NPI</span>
+        <div>
+          <span class="brand-title">Nashua Peace Building Initiative</span>
+          <span class="brand-sub">Full-Stack Web Application | Student Developer: Pavan Kumar Borra</span>
+        </div>
+      </a>
+      <div class="header-external-links">
+        <a href="index.html" class="ext-btn ext-portfolio">← Back to Portfolio</a>
+        <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="ext-btn ext-class">← Back to Class Website</a>
+      </div>
+    </div>
+    <nav class="nav-tabs-wrap" aria-label="Project Pages">
+      <div class="nav-tabs">
+        <a href="project.html" class="nav-link active">🏠 Home</a>
+        <a href="region.html" class="nav-link">🌍 Region Explorer</a>
+        <a href="peacebuilding.html" class="nav-link">🕊️ Peacebuilding</a>
+        <a href="partnerships.html" class="nav-link">🤝 Partnerships</a>
+        <a href="organization.html" class="nav-link">🏛️ Organization</a>
+        <a href="ngo-registration.html" class="nav-link">📋 NGO Registration</a>
+        <a href="documents.html" class="nav-link">📄 Documents</a>
+        <a href="class-work.html" class="nav-link">💻 Peace Operations & JS</a>
+        
+        <a href="practice11.html" class="nav-link">🐘 Fleet &amp; Cipher (PHP)</a>
+        <a href="practice13.html" class="nav-link highlight-link">🗄️ Vote &amp; Weather (MySQL/PHP/API)</a>
+        <a href="get-involved.html" class="nav-link">🙋 Get Involved</a>
+        <a href="about.html" class="nav-link">ℹ️ About</a>
+        <a href="feedback.html" class="nav-link">💬 Feedback</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero-banner">
+      <div>
+        <span class="eyebrow">Education · Dialogue · Peacebuilding · Nashua Peace Initiative</span>
+        <h1>Building understanding.<br>Creating space for peace.</h1>
+        <p>Explore the history, geography, and diplomacy of the Black Sea region and Greater Nashua through modular web pages, relational MySQL databases, PHP 8 endpoints, and live meteorological REST APIs.</p>
+        <div class="bar-btns">
+          <a href="region.html" class="btn btn-teal">Explore the Region →</a>
+          <a href="practice13.html" class="btn btn-sky">Open Vote &amp; Weather (MySQL &amp; API)</a>
+        </div>
+      </div>
+      <div class="hero-spotlight">
+        <span class="badge">FEATURED LEARNING AREA</span>
+        <h3>Constanta Maritime Dialogue Hub</h3>
+        <p style="font-size:13.5px; color:#cbd5e1;">Youth diplomacy, port logistics cooperation, and cross-border academic exchanges across Romania and New Hampshire.</p>
+        <p style="font-size:12px; color:#94a3b8; margin-top:8px;">Developer: <strong>Pavan Kumar Borra</strong> | Rivier University</p>
+      </div>
+    </div>
+
+    <div class="p13-home-bar">
+      <div><strong style="color:#38bdf8;">Student Developer: Pavan Kumar Borra</strong> | Nashua Peace Initiative Live Database &amp; API Controls:</div>
+      <div class="bar-btns">
+        <a href="assets/practice13/test_mysql_connection_PB.php" target="_blank" class="btn btn-sky">🔌 Test MySQL Connection</a>
+        <a href="practice13.html" class="btn btn-teal">🗳️ Vote President &amp; Ratings</a>
+        <a href="practice13.html#weather" class="btn btn-gold">🌤️ Ask for Weather (API)</a>
+        <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="btn btn-slate">← Back to Class</a>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="badge">PLANNING TOOL</span>
+        <h3 style="margin-top:8px;">Illustrative Peacebuilding Budget Simulator</h3>
+        <div class="form-group" style="margin-top:14px;">
+          <label>Planning Scale: <strong id="budgetScaleLabel">1.0× ($149,500)</strong></label>
+          <input type="range" min="0.5" max="2.0" step="0.1" value="1.0" oninput="updateBudgetSim(this.value)">
+        </div>
+        <table><thead><tr><th>Program Category</th><th>Allocation (USD)</th></tr></thead><tbody id="budgetSimBody"></tbody></table>
+      </div>
+      <div class="card">
+        <span class="badge">SCENARIO PLANNER</span>
+        <h3 style="margin-top:8px;">Educational Reach &amp; Impact Estimator</h3>
+        <div class="form-group" style="margin-top:14px;">
+          <label>Potential Volunteers: <strong id="volLabel">35</strong></label>
+          <input type="range" id="volSlider" min="0" max="100" value="35" oninput="updateImpactSim()">
+        </div>
+        <div class="form-group">
+          <label>Planned Workshops: <strong id="wsLabel">8</strong></label>
+          <input type="range" id="wsSlider" min="0" max="20" value="8" oninput="updateImpactSim()">
+        </div>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="kpi-card"><span>Estimated Student Reach</span><strong id="reachOut">460</strong></div>
+          <div class="kpi-card"><span>Engagement Score</span><strong id="scoreOut">75 / 100</strong></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="npi-footer">
+    <p><strong>Notice:</strong> This project is an academic full-stack web application for the Nashua–Black Sea Peace Building Initiative.</p>
+    <p style="margin:6px 0;">HTML5 · CSS3 · JavaScript (ES6+) · PHP 8 · MySQL (csmysql.campus.rivier.edu)</p>
+    <p style="color:#ffffff; margin-bottom:8px;">&copy; 2026 <strong>Pavan Kumar Borra</strong> — Nashua Peace Initiative | Nashua–Black Sea Peace Initiative. All Rights Reserved.</p>
+    <p>
+      <a href="index.html">← Back to Portfolio</a> &nbsp;|&nbsp;
+      <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html">Nashua–Black Sea Regional Initiative</a>
+    </p>
+  </footer>
+
+  <script src="js/npi-app.js"></script>
+  <script>
+    const baseBudget = [
+      { cat: 'Black Sea Youth Diplomacy & Coding Exchange', amt: 45000 },
+      { cat: 'Greater Nashua Community Mediation Clinics', amt: 14500 },
+      { cat: 'Humanitarian Maritime Logistics Corridor', amt: 68000 },
+      { cat: 'Caucasus-Black Sea Environmental Peace Forum', amt: 22000 }
+    ];
+    function updateBudgetSim(scale) {
+      const s = parseFloat(scale);
+      const total = baseBudget.reduce((acc, x) => acc + x.amt * s, 0);
+      document.getElementById('budgetScaleLabel').textContent = `${s.toFixed(1)}× ($${Math.round(total).toLocaleString()})`;
+      document.getElementById('budgetSimBody').innerHTML = baseBudget.map(i => `<tr><td>${i.cat}</td><td><strong>$${Math.round(i.amt * s).toLocaleString()}</strong></td></tr>`).join('');
+    }
+    function updateImpactSim() {
+      const v = parseInt(document.getElementById('volSlider').value, 10);
+      const w = parseInt(document.getElementById('wsSlider').value, 10);
+      document.getElementById('volLabel').textContent = v;
+      document.getElementById('wsLabel').textContent = w;
+      document.getElementById('reachOut').textContent = (v * 8 + w * 22).toLocaleString();
+      document.getElementById('scoreOut').textContent = Math.min(100, Math.round(v * 0.45 + w * 2.5)) + ' / 100';
+    }
+    updateBudgetSim(1.0); updateImpactSim();
+    </script>
+</body>
+</html>

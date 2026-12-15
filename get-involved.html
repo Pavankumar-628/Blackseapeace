@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Involved — Volunteer &amp; Support | Nashua Peace Building Initiative</title>
+    <link rel="stylesheet" href="css/npi-style.css">
+    <style>
+        .escrow-kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .escrow-kpi-box {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border-left: 4px solid #0d9488;
+        }
+
+            .escrow-kpi-box span {
+                display: block;
+                font-size: 12px;
+                color: #99f6e4;
+                margin-bottom: 4px;
+            }
+
+            .escrow-kpi-box strong {
+                font-size: 22px;
+                color: #ffffff;
+            }
+
+        .new-donor-highlight {
+            background: #f0fdfa !important;
+            outline: 2px solid #0d9488;
+        }
+
+        /* Payment Gateway Modal Overlay */
+        .pay-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 9999;
+        }
+
+            .pay-modal-backdrop.open {
+                display: flex;
+            }
+
+        .pay-modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 470px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+            border: 1px solid #cbd5e1;
+            animation: modalPop 0.18s ease-out;
+        }
+
+        @keyframes modalPop {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .pay-modal-header {
+            background: #003087;
+            color: #ffffff;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .pay-modal-header h3 {
+                margin: 0;
+                font-size: 17px;
+                color: #ffffff;
+            }
+
+        .pay-close-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 22px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .pay-summary-bar {
+            background: #f1f5f9;
+            padding: 12px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+        }
+
+        .pay-method-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 16px 20px 0;
+        }
+
+        .pay-tab-btn {
+            padding: 9px 8px;
+            border-radius: 8px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+            color: #0f172a;
+            transition: 0.15s;
+        }
+
+            .pay-tab-btn.active {
+                border-color: #0070ba;
+                background: #eff6ff;
+                color: #003087;
+            }
+
+        .pay-modal-body {
+            padding: 16px 20px 20px;
+        }
+
+        .btn-paypal-pay {
+            width: 100%;
+            background: #ffc439;
+            color: #111827;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 12px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(255, 196, 57, 0.45);
+        }
+
+            .btn-paypal-pay:hover {
+                background: #f5b82e;
+            }
+
+            .btn-paypal-pay:disabled {
+                opacity: 0.65;
+                cursor: not-allowed;
+            }
+    </style>
+</head>
+<body>
+    <header class="npi-header">
+        <div class="header-top">
+            <a href="project.html" class="brand">
+                <span class="brand-badge">NPI</span>
+                <div>
+                    <span class="brand-title">Nashua Peace Building Initiative</span>
+                    <span class="brand-sub">Transatlantic Civic Diplomacy &amp; Black Sea Regional Coordination</span>
+                </div>
+            </a>
+            <div class="header-external-links">
+                <a href="index.html" class="ext-btn ext-portfolio">← Back to Portfolio</a>
+                <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html" class="ext-btn ext-class">← Back to Class Website</a>
+            </div>
+        </div>
+        <nav class="nav-tabs-wrap" aria-label="Project Pages">
+            <div class="nav-tabs">
+                <a href="project.html" class="nav-link">🏠 Home</a>
+                <a href="region.html" class="nav-link">🌍 Region</a>
+                <a href="peacebuilding.html" class="nav-link">🕊️ Peacebuilding</a>
+                <a href="partnerships.html" class="nav-link">🤝 Partnerships</a>
+                <a href="organization.html" class="nav-link">🏛️ Organization</a>
+                <a href="ngo-registration.html" class="nav-link">📋 NGO Reg</a>
+                <a href="documents.html" class="nav-link highlight-link">🗺️ Black Sea Map</a>
+                <a href="class-work.html" class="nav-link highlight-link">💰 Grants &amp; Staff</a>
+                
+                <a href="practice11.html" class="nav-link highlight-link">⚓ Fleet &amp; Cipher</a>
+                <a href="practice13.html" class="nav-link highlight-link">🗳️ Vote &amp; Weather</a>
+                <a href="get-involved.html" class="nav-link active">🙋 Get Involved</a>
+                <a href="about.html" class="nav-link">ℹ️ About</a>
+                <a href="feedback.html" class="nav-link">💬 Feedback</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="hero-banner full-col">
+            <div>
+                <span class="eyebrow">Community Action &amp; Humanitarian Solidarity</span>
+                <h1>Get Involved — Volunteer or Support Regional Peace Dialogues</h1>
+                <p style="margin-bottom:0;">Help us organize public education guides, multilingual displaced-family support clinics in Nashua, and coastal community dialogues across the Black Sea region.</p>
+            </div>
+        </div>
+
+        <div id="involveBanner" class="alert-box" style="display:none; background:#ecfdf5; border-color:#6ee7b7; color:#065f46; padding:12px 16px; border-radius:10px; margin-bottom:18px; font-weight:600;"></div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+            <!-- VOLUNTEER SIGNUP -->
+            <div class="card">
+                <span class="badge">Community Volunteer Corps</span>
+                <h3 style="margin-top:8px;">🙋 Volunteer for Education &amp; Dialogue Programs</h3>
+                <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">Join local Nashua mediation sessions, assist with multilingual translation, or contribute to Black Sea regional research guides.</p>
+                <form onsubmit="submitVolunteerForm(event)">
+                    <div class="form-group">
+                        <label for="volName">Full Name</label>
+                        <input type="text" id="volName" name="volName" class="input" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="volEmail">Email Address</label>
+                        <input type="email" id="volEmail" name="volEmail" class="input" required placeholder="you@example.org">
+                    </div>
+                    <button type="submit" class="btn btn-teal">Register as Community Volunteer</button>
+                </form>
+                <p style="font-size:12.5px; color:var(--muted); margin-top:12px;">All volunteer coordinators receive onboarding details for upcoming Nashua and virtual Black Sea working groups.</p>
+            </div>
+
+            <!-- HUMANITARIAN & DIALOGUE SUPPORT PLEDGE -->
+            <div class="card">
+                <span class="badge">Transparent Escrow Pledge</span>
+                <h3 style="margin-top:8px;">💚 Support Public Education &amp; Humanitarian Logistics</h3>
+                <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">Contributions directly fund trilingual mediation workbooks, coastal port safety briefings, and displaced-family support clinics.</p>
+                <form onsubmit="openPaymentCheckout(event)">
+                    <div class="form-group">
+                        <label for="donorName">Supporter or Organization Name</label>
+                        <input type="text" id="donorName" name="donorName" class="input" required placeholder="Individual or organization name">
+                    </div>
+                    <div class="form-group">
+                        <label for="donationAmount">Contribution Amount (USD)</label>
+                        <input type="number" id="donationAmount" name="donationAmount" class="input" required min="1" step="0.01" placeholder="Enter amount in USD">
+                    </div>
+                    <div class="form-group">
+                        <label for="donationFund">Designated Initiative Fund</label>
+                        <select id="donationFund" name="donationFund">
+                            <option value="Black Sea Community Dialogue Fund">Black Sea Community Dialogue Fund</option>
+                            <option value="Greater Nashua Displaced Family Support">Greater Nashua Displaced Family Support</option>
+                            <option value="Civilian Maritime Safety & Education">Civilian Maritime Safety &amp; Education</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-gold">Confirm Humanitarian Pledge</button>
+                </form>
+                <p style="font-size:12.5px; color:var(--muted); margin-top:12px;">Clicking Confirm opens our secure PayPal &amp; Card Escrow Checkout and logs your receipt to the ledger below.</p>
+            </div>
+        </div>
+
+        <!-- LIVE PUBLIC ESCROW DONATION LEDGER FROM MYSQL -->
+        <div class="card" id="escrowLedgerSection">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <div>
+                    <span class="badge" id="dbBadgeLabel">Live MySQL Escrow Ledger</span>
+                    <h3 style="margin-top:6px;">🤝 Community Supporters &amp; Verified Escrow Contributions</h3>
+                    <p style="font-size:13.5px; color:var(--muted);">Every completed payment is recorded in our regional database and displayed below for full public transparency.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="loadEscrowDonations()">↻ Refresh Ledger</button>
+            </div>
+
+            <div class="escrow-kpi-strip">
+                <div class="escrow-kpi-box">
+                    <span>Total Escrow Pledged to Date</span>
+                    <strong id="kpiTotalRaised">$0.00</strong>
+                </div>
+                <div class="escrow-kpi-box">
+                    <span>Verified Contributors</span>
+                    <strong id="kpiDonorCount">0 Supporters</strong>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Receipt #</th>
+                        <th>Supporter / Organization</th>
+                        <th>Contribution (USD)</th>
+                        <th>Designated Initiative Fund</th>
+                        <th>Payment Method</th>
+                        <th>Date Recorded</th>
+                    </tr>
+                </thead>
+                <tbody id="escrowDonorsTableBody">
+                    <tr><td colspan="6" style="text-align:center; color:var(--muted);">Loading verified escrow contributions...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- INTERACTIVE PAYPAL / CARD ESCROW CHECKOUT MODAL -->
+    <div id="paymentCheckoutModal" class="pay-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+        <div class="pay-modal-box">
+            <div class="pay-modal-header">
+                <h3 id="payModalTitle">🔒 PayPal &amp; Escrow Payment Checkout</h3>
+                <button type="button" class="pay-close-btn" onclick="closePaymentCheckout()" aria-label="Close payment window">&times;</button>
+            </div>
+            <div class="pay-summary-bar">
+                <div>
+                    <strong id="checkoutDonorLabel" style="color:#0f172a;">Supporter</strong>
+                    <div id="checkoutFundLabel" style="font-size:12px; color:#475569;">Designated Fund</div>
+                </div>
+                <div style="text-align:right;">
+                    <span style="font-size:11px; color:#64748b; display:block;">Total Due</span>
+                    <strong id="checkoutAmountLabel" style="font-size:19px; color:#003087;">$0.00</strong>
+                </div>
+            </div>
+
+            <div class="pay-method-tabs">
+                <button type="button" id="tabPayPal" class="pay-tab-btn active" onclick="selectPaymentMethod('PayPal Escrow')">🅿️ PayPal</button>
+                <button type="button" id="tabCard" class="pay-tab-btn" onclick="selectPaymentMethod('Visa / Mastercard')">💳 Debit / Card</button>
+                <button type="button" id="tabBank" class="pay-tab-btn" onclick="selectPaymentMethod('ACH / Bank Escrow')">🏦 Bank Transfer</button>
+            </div>
+
+            <div class="pay-modal-body">
+                <div id="panelPayPal">
+                    <p style="font-size:13px; color:#334155; margin-bottom:10px;">Pay securely using your PayPal balance or linked bank account to <strong>escrow@nashuapeace.org</strong>.</p>
+                    <div class="form-group">
+                        <label for="ppEmailInput">PayPal Account Email</label>
+                        <input type="email" id="ppEmailInput" class="input" placeholder="donor@paypal-account.com" value="supporter@nashuapeace.org">
+                    </div>
+                </div>
+
+                <div id="panelCard" style="display:none;">
+                    <div class="form-group">
+                        <label for="cardNumInput">Card Number</label>
+                        <input type="text" id="cardNumInput" class="input" maxlength="19" placeholder="4532 •••• •••• 8841" value="4532 0192 4481 8841">
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                        <div class="form-group">
+                            <label for="cardExpInput">Expiry (MM/YY)</label>
+                            <input type="text" id="cardExpInput" class="input" maxlength="5" placeholder="09/29" value="09/29">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardCvvInput">Security Code</label>
+                            <input type="text" id="cardCvvInput" class="input" maxlength="4" placeholder="123" value="418">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panelBank" style="display:none;">
+                    <p style="font-size:13px; color:#334155; margin-bottom:8px;">Direct institutional ACH transfer to <strong>Bank of America — Nashua Financial Center (Routing 011000138)</strong>.</p>
+                    <div class="form-group">
+                        <label for="bankAccountHolder">Account Holder Name</label>
+                        <input type="text" id="bankAccountHolder" class="input" placeholder="Account holder name">
+                    </div>
+                </div>
+
+                <button type="button" id="btnCompletePayment" class="btn-paypal-pay" onclick="completePaymentAndSave()">
+                    Pay Now &amp; Save Receipt
+                </button>
+                <p style="font-size:11.5px; color:#64748b; text-align:center; margin-top:10px; margin-bottom:0;">
+                    Your donation is saved to the MySQL Escrow Ledger immediately upon payment authorization.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="npi-footer">
+        <p><strong>Notice:</strong> Supporting transatlantic civic dialogue, humanitarian logistics, and community peacebuilding across Nashua, NH and the Black Sea region.</p>
+        <p style="margin:6px 0;">Nashua Peace Building Initiative &bull; Community Engagement Desk</p>
+        <p style="color:#ffffff; margin-bottom:8px;">&copy; 2026 <strong>Pavan Kumar Borra</strong> — Nashua Peace Building Initiative. All Rights Reserved.</p>
+        <p>
+            <a href="index.html">← Back to Portfolio</a> &nbsp;|&nbsp;
+            <a href="https://csmysql.campus.rivier.edu/webfolders/mmalita/stud699BFA26.html">← Back to Class Website</a>
+        </p>
+    </footer>
+
+    <script src="js/npi-app.js"></script>
+    <script>
+            // @ts-nocheck
+            const ESCROW_API_URL = 'assets/donations/escrow_donations_api_PB.php';
+            let pendingPledge = null;
+            let selectedPayMethod = 'PayPal Escrow';
+
+            function escapeHtml(str) {
+              return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+            }
+
+            async function parseJsonSafe(res) {
+              const rawText = await res.text();
+              try {
+                return JSON.parse(rawText);
+              } catch (e) {
+                if (window.location.protocol === 'file:') {
+                  throw new Error('You opened this file directly from disk (file:///). Open http://localhost/updatednew/get-involved.html in Chrome so XAMPP Apache & PHP can run.');
+                }
+                throw new Error(`API returned non-JSON response (HTTP ${res.status}): ${rawText.slice(0, 140)}`);
+              }
+            }
+
+            function renderEscrowLedger(payload, highlightFirst = false) {
+              const total = parseFloat(payload.total_raised || 0);
+              const count = parseInt(payload.donor_count || 0, 10);
+              if (payload.database) {
+                document.getElementById('dbBadgeLabel').textContent = `Live MySQL Escrow Ledger (${payload.database})`;
+              }
+              document.getElementById('kpiTotalRaised').textContent =
+                '$' + total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+              document.getElementById('kpiDonorCount').textContent =
+                `${count} ${count === 1 ? 'Supporter' : 'Supporters'}`;
+
+              const tbody = document.getElementById('escrowDonorsTableBody');
+              if (!payload.donations || payload.donations.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No donations recorded yet. Be the first supporter above!</td></tr>';
+                return;
+              }
+
+              tbody.innerHTML = payload.donations.map((row, index) => `
+                <tr class="${highlightFirst && index === 0 ? 'new-donor-highlight' : ''}">
+                  <td><strong>#NPI-${String(row.donation_id).padStart(4, '0')}</strong></td>
+                  <td><strong>${escapeHtml(row.supporter_name)}</strong></td>
+                  <td style="color:#0f766e; font-weight:700;">$${parseFloat(row.amount_usd).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+                  <td><span class="badge">${escapeHtml(row.designated_fund)}</span></td>
+                  <td style="font-size:12.5px; font-weight:600; color:#1e3a8a;">${escapeHtml(row.payment_method || 'PayPal Escrow')} <small style="color:#64748b;">(${escapeHtml(row.transaction_ref || 'VERIFIED')})</small></td>
+                  <td style="font-size:12.5px; color:var(--muted);">${escapeHtml(row.formatted_date || 'Just now')}</td>
+                </tr>
+              `).join('');
+            }
+
+            async function loadEscrowDonations() {
+              try {
+                const res = await fetch(ESCROW_API_URL + '?t=' + Date.now());
+                const data = await parseJsonSafe(res);
+                if (data.status === 'success') {
+                  renderEscrowLedger(data, false);
+                } else {
+                  throw new Error(data.message || 'Unable to load donations.');
+                }
+              } catch (err) {
+                document.getElementById('escrowDonorsTableBody').innerHTML =
+                  `<tr><td colspan="6" style="color:#b91c1c; font-weight:600;">${escapeHtml(err.message)}</td></tr>`;
+              }
+            }
+
+            function submitVolunteerForm(e) {
+              e.preventDefault();
+              const name = document.getElementById('volName').value.trim();
+              const email = document.getElementById('volEmail').value.trim();
+              const banner = document.getElementById('involveBanner');
+              banner.style.background = '#ecfdf5';
+              banner.style.borderColor = '#6ee7b7';
+              banner.style.color = '#065f46';
+              banner.textContent = `✓ Thank you, ${name}! Your community volunteer registration (${email}) has been recorded with the Nashua Peace Building Initiative.`;
+              banner.style.display = 'block';
+              e.target.reset();
+            }
+
+            function openPaymentCheckout(e) {
+              e.preventDefault();
+              const supporterName = document.getElementById('donorName').value.trim();
+              const amountUsd = parseFloat(document.getElementById('donationAmount').value);
+              const designatedFund = document.getElementById('donationFund').value;
+
+              if (!supporterName || !amountUsd || amountUsd <= 0) {
+                return;
+              }
+
+              pendingPledge = {
+                supporter_name: supporterName,
+                amount_usd: amountUsd,
+                designated_fund: designatedFund
+              };
+
+              document.getElementById('checkoutDonorLabel').textContent = supporterName;
+              document.getElementById('checkoutFundLabel').textContent = designatedFund;
+              document.getElementById('checkoutAmountLabel').textContent =
+                '$' + amountUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+              document.getElementById('bankAccountHolder').value = supporterName;
+
+              selectPaymentMethod('PayPal Escrow');
+              document.getElementById('paymentCheckoutModal').classList.add('open');
+            }
+
+            function closePaymentCheckout() {
+              document.getElementById('paymentCheckoutModal').classList.remove('open');
+            }
+
+            function selectPaymentMethod(method) {
+              selectedPayMethod = method;
+              document.getElementById('tabPayPal').className = method === 'PayPal Escrow' ? 'pay-tab-btn active' : 'pay-tab-btn';
+              document.getElementById('tabCard').className = method === 'Visa / Mastercard' ? 'pay-tab-btn active' : 'pay-tab-btn';
+              document.getElementById('tabBank').className = method === 'ACH / Bank Escrow' ? 'pay-tab-btn active' : 'pay-tab-btn';
+
+              document.getElementById('panelPayPal').style.display = method === 'PayPal Escrow' ? 'block' : 'none';
+              document.getElementById('panelCard').style.display = method === 'Visa / Mastercard' ? 'block' : 'none';
+              document.getElementById('panelBank').style.display = method === 'ACH / Bank Escrow' ? 'block' : 'none';
+            }
+
+            async function completePaymentAndSave() {
+              if (!pendingPledge) return;
+              const payBtn = document.getElementById('btnCompletePayment');
+              const banner = document.getElementById('involveBanner');
+
+              const prefix = selectedPayMethod === 'PayPal Escrow' ? 'PP-' : (selectedPayMethod === 'Visa / Mastercard' ? 'CRD-' : 'ACH-');
+              const txnRef = prefix + Math.floor(10000000 + Math.random() * 90000000);
+
+              payBtn.disabled = true;
+              payBtn.textContent = 'Authorizing Payment & Saving to DB...';
+
+              try {
+                const res = await fetch(ESCROW_API_URL, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    supporter_name: pendingPledge.supporter_name,
+                    amount_usd: pendingPledge.amount_usd,
+                    designated_fund: pendingPledge.designated_fund,
+                    payment_method: selectedPayMethod,
+                    transaction_ref: txnRef
+                  })
+                });
+                const data = await parseJsonSafe(res);
+                if (data.status === 'success') {
+                  renderEscrowLedger(data, true);
+                  closePaymentCheckout();
+                  banner.style.background = '#ecfdf5';
+                  banner.style.borderColor = '#6ee7b7';
+                  banner.style.color = '#065f46';
+                  banner.textContent = `✓ Payment Authorized (${selectedPayMethod} • Ref ${txnRef})! Thank you, ${pendingPledge.supporter_name} — your $${pendingPledge.amount_usd.toFixed(2)} donation has been saved to MySQL (${data.database}) and added below.`;
+                  banner.style.display = 'block';
+                  document.getElementById('donorName').value = '';
+                  document.getElementById('donationAmount').value = '';
+                  pendingPledge = null;
+                  document.getElementById('escrowLedgerSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                  throw new Error(data.message || 'Unable to record payment.');
+                }
+              } catch (err) {
+                closePaymentCheckout();
+                banner.style.background = '#fef2f2';
+                banner.style.borderColor = '#fca5a5';
+                banner.style.color = '#991b1b';
+                banner.textContent = `⚠ Could not save payment: ${err.message}`;
+                banner.style.display = 'block';
+              } finally {
+                payBtn.disabled = false;
+                payBtn.textContent = 'Pay Now & Save Receipt';
+              }
+            }
+
+            loadEscrowDonations();
+    </script>
+</body>
+</html>
