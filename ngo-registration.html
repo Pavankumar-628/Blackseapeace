@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!--<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -31,7 +31,7 @@
         <a href="ngo-registration.html" class="nav-link active">📋 NGO Registration</a>
         <a href="documents.html" class="nav-link">📄 Documents</a>
         <a href="class-work.html" class="nav-link">💻 Peace Operations & JS</a>
-        
+
         <a href="practice11.html" class="nav-link">🐘 Fleet &amp; Cipher (PHP)</a>
         <a href="practice13.html" class="nav-link highlight-link">🗄️ Vote &amp; Weather (MySQL/PHP/API)</a>
         <a href="get-involved.html" class="nav-link">🙋 Get Involved</a>
@@ -86,6 +86,554 @@
       a.style.display = 'block';
       e.target.reset();
     }
+    </script>
+</body>
+</html>-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner NGO Registration — Nashua Peace Building Initiative</title>
+    <link rel="stylesheet" href="css/npi-style.css?v=5">
+    <style>
+        .npi-main {
+            max-width: 1180px;
+            margin: 28px auto 60px;
+            padding: 0 20px;
+        }
+
+        .page-banner {
+            margin-bottom: 20px;
+        }
+
+            .page-banner .kicker {
+                display: inline-block;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: #7dd3fc;
+                margin-bottom: 5px;
+            }
+
+            .page-banner h1 {
+                margin: 0 0 6px;
+                font-size: 28px;
+                color: #ffffff;
+            }
+
+            .page-banner p {
+                margin: 0;
+                color: #e2e8f0;
+                font-size: 15px;
+            }
+
+        /* Equal-Size Two-Column Grid */
+        .reg-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 900px) {
+            .reg-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 14px;
+            padding: 26px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+            color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 450px;
+        }
+
+            .card h2 {
+                margin: 0 0 6px;
+                font-size: 20px;
+                color: #0f172a;
+            }
+
+        .card-desc {
+            margin: 0 0 18px;
+            font-size: 13.5px;
+            color: #475569;
+        }
+
+        /* Simple 3-Step Tabs */
+        .step-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .step-tab {
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+
+            .step-tab.active {
+                background: #1d4ed8;
+                border-color: #1d4ed8;
+                color: #ffffff;
+            }
+
+            .step-tab.done {
+                background: #dcfce7;
+                border-color: #86efac;
+                color: #166534;
+            }
+
+        .step-panel {
+            display: none;
+        }
+
+            .step-panel.active {
+                display: block;
+            }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+            .form-group label {
+                display: block;
+                font-weight: 700;
+                font-size: 13.5px;
+                color: #1e293b;
+                margin-bottom: 6px;
+            }
+
+            .form-group input,
+            .form-group select {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 10px 12px;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                font-size: 14px;
+                font-family: inherit;
+                background: #ffffff;
+                color: #0f172a;
+            }
+
+                .form-group input:focus,
+                .form-group select:focus {
+                    outline: none;
+                    border-color: #1d4ed8;
+                    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+                }
+
+        .review-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+            .review-table th,
+            .review-table td {
+                padding: 10px 12px;
+                border: 1px solid #e2e8f0;
+                text-align: left;
+            }
+
+            .review-table th {
+                width: 40%;
+                background: #f8fafc;
+                color: #334155;
+                font-weight: 700;
+            }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #1d4ed8;
+            color: #ffffff;
+        }
+
+            .btn-primary:hover {
+                background: #1e40af;
+            }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+            .btn-secondary:hover {
+                background: #cbd5e1;
+            }
+
+        .btn-success {
+            background: #059669;
+            color: #ffffff;
+        }
+
+            .btn-success:hover {
+                background: #047857;
+            }
+
+        .alert-box {
+            display: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+        }
+
+        .alert-success {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+        }
+
+        /* Right Card Directory Table */
+        .dir-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+            .dir-table th {
+                background: #0f172a;
+                color: #ffffff;
+                padding: 10px 10px;
+                text-align: left;
+                font-weight: 700;
+            }
+
+            .dir-table td {
+                padding: 11px 10px;
+                border-bottom: 1px solid #e2e8f0;
+                color: #1e293b;
+            }
+
+        .badge-hub {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            background: #dbeafe;
+            color: #1d4ed8;
+            white-space: nowrap;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-review {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-pending {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+    </style>
+</head>
+<body>
+    <header class="npi-header"></header>
+
+    <main class="npi-main">
+        <div class="page-banner">
+            <span class="kicker">Partner Onboarding</span>
+            <h1>NGO &amp; Civic Organization Registration</h1>
+            <p>Register a partner organization in three simple steps to appear in the coalition directory.</p>
+        </div>
+
+        <div class="reg-grid">
+            <!-- Left Card: 3-Step Registration Form -->
+            <section class="card">
+                <div>
+                    <h2>Register Partner Organization</h2>
+                    <p class="card-desc">Complete Steps 1–3 to submit your organization for review.</p>
+
+                    <div class="step-tabs">
+                        <button type="button" class="step-tab active" id="tab-1" onclick="showStep(1)">1. Organization</button>
+                        <button type="button" class="step-tab" id="tab-2" onclick="showStep(2)">2. Contact</button>
+                        <button type="button" class="step-tab" id="tab-3" onclick="showStep(3)">3. Review</button>
+                    </div>
+
+                    <div id="msgError" class="alert-box alert-error"></div>
+                    <div id="msgSuccess" class="alert-box alert-success"></div>
+
+                    <form id="simpleNgoForm" novalidate>
+                        <!-- Step 1 -->
+                        <div class="step-panel active" id="panel-1">
+                            <div class="form-group">
+                                <label for="orgName">Organization Name *</label>
+                                <input type="text" id="orgName" placeholder="e.g., Black Sea Youth Civic Alliance">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="orgCountry">Country / Hub *</label>
+                                <select id="orgCountry">
+                                    <option value="">-- Select Country / Hub --</option>
+                                    <option value="USA (HUB-NH)">USA (HUB-NH — Nashua)</option>
+                                    <option value="Romania (HUB-RO)">Romania (HUB-RO — Constanta)</option>
+                                    <option value="Ukraine (HUB-UA)">Ukraine (HUB-UA — Odesa)</option>
+                                    <option value="Georgia (HUB-GE)">Georgia (HUB-GE — Batumi)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="orgFocus">Primary Focus Area *</label>
+                                <select id="orgFocus">
+                                    <option value="Youth Diplomacy">Youth Diplomacy</option>
+                                    <option value="Community Mediation">Community Mediation</option>
+                                    <option value="Maritime & Ecological">Maritime &amp; Ecological</option>
+                                    <option value="Academic Exchange">Academic Exchange</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="step-panel" id="panel-2">
+                            <div class="form-group">
+                                <label for="leadName">Coordinator Name *</label>
+                                <input type="text" id="leadName" placeholder="e.g., Elena Popescu">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="leadEmail">Contact Email *</label>
+                                <input type="email" id="leadEmail" placeholder="e.g., elena@blackseapeace.org">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="orgCity">City &amp; Office Location</label>
+                                <input type="text" id="orgCity" placeholder="e.g., Constanta, Romania">
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="step-panel" id="panel-3">
+                            <table class="review-table">
+                                <tbody>
+                                    <tr><th>Organization</th><td id="revName">—</td></tr>
+                                    <tr><th>Country / Hub</th><td id="revCountry">—</td></tr>
+                                    <tr><th>Focus Area</th><td id="revFocus">—</td></tr>
+                                    <tr><th>Coordinator</th><td id="revLead">—</td></tr>
+                                    <tr><th>Email</th><td id="revEmail">—</td></tr>
+                                    <tr><th>Initial Status</th><td><span class="status-badge status-pending">Pending</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer" id="stepControls">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevStep()" style="visibility:hidden;">← Back</button>
+                    <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">Next →</button>
+                    <button type="button" class="btn btn-success" id="submitBtn" onclick="submitForm()" style="display:none;">Submit NGO Registration</button>
+                </div>
+            </section>
+
+            <!-- Right Card: Registered Partner Directory (3 Hardcoded Records + Status) -->
+            <aside class="card">
+                <div>
+                    <h2>Registered Partner Directory</h2>
+                    <p class="card-desc">Coalition partner organizations and current verification status.</p>
+
+                    <table class="dir-table">
+                        <thead>
+                            <tr>
+                                <th>Organization</th>
+                                <th>Country / Hub</th>
+                                <th>Focus</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="directoryBody">
+                            <tr>
+                                <td><strong>Nashua Civic Mediation Center</strong></td>
+                                <td><span class="badge-hub">USA (HUB-NH)</span></td>
+                                <td>Community Mediation</td>
+                                <td><span class="status-badge status-approved">Approved</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Danube–Black Sea Youth Forum</strong></td>
+                                <td><span class="badge-hub">Romania (HUB-RO)</span></td>
+                                <td>Youth Diplomacy</td>
+                                <td><span class="status-badge status-approved">Approved</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Odesa Coastal Telemetry Lab</strong></td>
+                                <td><span class="badge-hub">Ukraine (HUB-UA)</span></td>
+                                <td>Maritime &amp; Ecological</td>
+                                <td><span class="status-badge status-review">Under Review</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-footer" style="color:#64748b; font-size:13px;">
+                    <span>Showing coalition partner records</span>
+                    <span id="partnerCount" style="font-weight:700; color:#0f172a;">3 Partners</span>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="js/npi-app.js"></script>
+    <script>
+            let step = 1;
+
+            function clearMessages() {
+              document.getElementById('msgError').style.display = 'none';
+              document.getElementById('msgSuccess').style.display = 'none';
+            }
+
+            function showError(text) {
+              const box = document.getElementById('msgError');
+              box.textContent = text;
+              box.style.display = 'block';
+            }
+
+            function validate(s) {
+              clearMessages();
+              if (s === 1) {
+                if (!document.getElementById('orgName').value.trim()) {
+                  showError('Please enter an Organization Name.');
+                  return false;
+                }
+                if (!document.getElementById('orgCountry').value) {
+                  showError('Please select a Country / Hub.');
+                  return false;
+                }
+              }
+              if (s === 2) {
+                const lead = document.getElementById('leadName').value.trim();
+                const email = document.getElementById('leadEmail').value.trim();
+                if (!lead || !email || !email.includes('@')) {
+                  showError('Please enter a Coordinator Name and valid Contact Email.');
+                  return false;
+                }
+              }
+              return true;
+            }
+
+            function showStep(target) {
+              if (target > step) {
+                for (let i = step; i < target; i++) {
+                  if (!validate(i)) return;
+                }
+              } else {
+                clearMessages();
+              }
+
+              step = target;
+              for (let i = 1; i <= 3; i++) {
+                document.getElementById('panel-' + i).classList.toggle('active', i === step);
+                const tab = document.getElementById('tab-' + i);
+                tab.classList.remove('active', 'done');
+                if (i === step) tab.classList.add('active');
+                if (i < step) tab.classList.add('done');
+              }
+
+              document.getElementById('prevBtn').style.visibility = step === 1 ? 'hidden' : 'visible';
+              document.getElementById('nextBtn').style.display = step < 3 ? 'inline-block' : 'none';
+              document.getElementById('submitBtn').style.display = step === 3 ? 'inline-block' : 'none';
+
+              if (step === 3) {
+                document.getElementById('revName').textContent = document.getElementById('orgName').value.trim();
+                document.getElementById('revCountry').textContent = document.getElementById('orgCountry').value;
+                document.getElementById('revFocus').textContent = document.getElementById('orgFocus').value;
+                document.getElementById('revLead').textContent = document.getElementById('leadName').value.trim();
+                document.getElementById('revEmail').textContent = document.getElementById('leadEmail').value.trim();
+              }
+            }
+
+            function nextStep() {
+              if (validate(step)) showStep(step + 1);
+            }
+
+            function prevStep() {
+              if (step > 1) showStep(step - 1);
+            }
+
+            function submitForm() {
+              if (!validate(1) || !validate(2)) return;
+
+              const name = document.getElementById('orgName').value.trim();
+              const country = document.getElementById('orgCountry').value;
+              const focus = document.getElementById('orgFocus').value;
+
+              const tbody = document.getElementById('directoryBody');
+              const row = document.createElement('tr');
+              row.style.background = '#eef2ff';
+              row.innerHTML =
+                '<td><strong>' + escapeHtml(name) + '</strong></td>' +
+                '<td><span class="badge-hub">' + escapeHtml(country) + '</span></td>' +
+                '<td>' + escapeHtml(focus) + '</td>' +
+                '<td><span class="status-badge status-pending">Pending</span></td>';
+              tbody.appendChild(row);
+
+              document.getElementById('partnerCount').textContent = tbody.rows.length + ' Partners';
+              document.getElementById('simpleNgoForm').reset();
+              showStep(1);
+
+              const ok = document.getElementById('msgSuccess');
+              ok.textContent = '✓ "' + name + '" submitted and added to the directory with status Pending!';
+              ok.style.display = 'block';
+            }
+
+            function escapeHtml(str) {
+              return str.replace(/[&<>"']/g, function (c) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+              });
+            }
     </script>
 </body>
 </html>

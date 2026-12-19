@@ -9,7 +9,7 @@
     --card: #ffffff;
     --border: #cbd5e1;
     --text: #0f172a;
-    --muted: #475569;
+    --muted: #0f172a;
 }
 
 * {
@@ -182,13 +182,21 @@ body {
 
 .eyebrow {
     display: inline-block;
-    background: rgba(56, 189, 248, 0.16);
-    color: #1e3a8a;
+    background: #212f43;
+    color: #eef30e;
     padding: 5px 12px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
     margin-bottom: 12px;
+}
+h1,
+.section-hdr h1 {
+    color: #ffffff; 
+}
+h2,
+.section-hdr h2 {
+    color: #ffffff;
 }
 
 .hero-banner h1 {
